@@ -3,60 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Donation Needs | DSWD</title>
-    <link rel="stylesheet" href="../assets/css/style.css">
-    <link rel="stylesheet" href="../assets/css/responsive.css">
-    <link rel="icon" href="../assets/images/logo.jpg">
-
-    <style>
-        /* Gawing clickable ang buong card na may hover effect */
-        .need-card {
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-            text-decoration: none; /* Para walang underline kung gawing <a> tag */
-            color: inherit;
-        }
-        .need-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(11,45,107,0.1);
-            border-color: var(--blue);
-        }
-        
-        .empty-state {
-            padding: 30px 20px; text-align: center;
-            color: #5b6480; font-size: 14px;
-            background: #f8faff; border: 1px dashed #cfdcf7;
-            border-radius: 10px;
-        }
-    </style>
+    <title>DSWD DONATION PLATFORM | HOME</title>
+    <!-- INayos ang paths: tinanggal ang "/" sa unahan para maging relative -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="icon" href="assets/images/logo.jpg">
 </head>
 <body>
 
 <!-- HEADER -->
+<!-- HEADER -->
 <header>
     <div class="container nav">
         
+        <!-- KALIWA: Logo at Burger (Magkatabi) -->
         <div class="nav-left">
-            <a href="../index.html" class="logo">
-                <img src="../assets/images/logo.jpg" alt="DSWD Logo" class="logo-mark">
+            <a href="index.html" class="logo">
+                <img src="assets/images/logo.jpg" alt="DSWD Logo" class="logo-mark">
                 <span>DSWD DONATION</span>
             </a>
             
+            <!-- Burger Icon -->
             <button id="navToggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
                 <i data-lucide="menu"></i>
             </button>
         </div>
 
+        <!-- KANAN: Navigation Links -->
         <nav class="nav-menu">
             <ul class="nav-links">
-                <li><a href="../index.html">Home</a></li>
-                <li><a href="about-us.html">About Us</a></li>
-                <li><a href="donation-center.html">Donation Centers</a></li>
-                <li><a href="donation-map.html">Map</a></li>
-                <li><a href="donation-needs.html" class="active">Donation Needs</a></li>
-                <li><a href="donation-guidelines.html">Guidelines</a></li>
-                <li><a href="donate.html">Donate</a></li>
-                <li><a href="contact-us.html">Contact</a></li>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="pages/about-us.html">About Us</a></li>
+                <li><a href="pages/donation-center.html">Donation Centers</a></li>
+                <li><a href="pages/donation-map.html">Map</a></li>
+                <li><a href="pages/donation-needs.html">Donation Needs</a></li>
+                <li><a href="pages/donation-guidelines.html">Guidelines</a></li>
+                <li><a href="pages/donate.html">Donate</a></li>
+                <li><a href="pages/contact-us.html">Contact</a></li>
             </ul>
         </nav>
 
@@ -65,58 +48,255 @@
 
 <!-- MAIN CONTENT -->
 <main>
-    <section class="page-hero">
-        <img src="../assets/images/needs-banner.jpeg" alt="" class="page-hero-img" onerror="this.style.display='none'">
-        <div class="container page-hero-text">
-            <h1>Donation Needs</h1>
-            <p>Urgent assistance is needed in these areas.</p>
-        </div>
-    </section>
 
-    <div class="container">
+    <!-- HERO CAROUSEL -->
+    <section class="hero-carousel">
 
-        <div class="filter-bar" style="justify-content: space-between;">
-            <div style="display: flex; gap: 10px; flex: 1; flex-wrap: wrap;">
-                <input type="text" id="needsSearch" placeholder="Search affected areas or needed items...">
-                <div class="filter-tabs" role="group" aria-label="Urgency priority filter">
-                    <button type="button" class="filter-tab active" data-priority="all">All Urgency</button>
-                    <button type="button" class="filter-tab" data-priority="High">High</button>
-                    <button type="button" class="filter-tab" data-priority="Medium">Medium</button>
-                    <button type="button" class="filter-tab" data-priority="Low">Low</button>
+        <div class="carousel-track" id="carouselTrack">
+
+            <!-- SLIDE 1 -->
+            <div class="carousel-slide">
+                <img src="/assets/images/carousel-1.jpeg" alt="" class="carousel-img" onerror="this.style.display='none'">
+
+                <div class="hero-content">
+                    <h1>Give Hope. Share Kindness. Save Lives.</h1>
+                    <p>Your donations can bring hope and support to families affected by disasters and emergencies.</p>
+
+                    <div class="hero-actions">
+                        <a href="/pages/donate.html" class="btn btn-primary">Donate Now</a>
+                        <a href="/pages/about-us.html" class="btn btn-secondary">Learn More</a>
+                    </div>
                 </div>
             </div>
-            <button type="button" class="btn btn-primary" onclick="document.getElementById('requestModal').classList.add('open'); document.body.style.overflow='hidden';" style="display: flex; align-items: center; gap: 8px;">
-                <i data-lucide="plus-circle" style="width:18px; height:18px;"></i> Request Assistance
-            </button>
+
+            <!-- SLIDE 2 -->
+            <div class="carousel-slide">
+                <img src="/assets/images/carousel-2.jpeg" alt="" class="carousel-img" onerror="this.style.display='none'">
+
+                <div class="hero-content">
+                    <h1>Rapid Relief for Disaster-Hit Families.</h1>
+                    <p>Track urgent supply needs and send aid directly to verified DSWD donation centers.</p>
+
+                    <div class="hero-actions">
+                        <a href="/pages/donation-needs.html" class="btn btn-primary">Check Urgent Needs</a>
+                        <a href="/pages/donate.html" class="btn btn-secondary">Donate Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 3 -->
+            <div class="carousel-slide">
+                <img src="/assets/images/carousel-3.jpeg" alt="" class="carousel-img" onerror="this.style.display='none'">
+
+                <div class="hero-content">
+                    <h1>Transparent &amp; Organized Aid Delivery.</h1>
+                    <p>Follow our donation guidelines to ensure every relief pack reaches families safely.</p>
+
+                    <div class="hero-actions">
+                        <a href="/pages/donation-guidelines.html" class="btn btn-primary">Read Guidelines</a>
+                        <a href="/pages/about-us.html" class="btn btn-secondary">Learn About Us</a>
+                    </div>
+                </div>
+            </div>
+
         </div>
 
-        <div class="needs-list" id="needsListContainer">
-            <p style="padding:20px;">Loading areas...</p>
+        <!-- CAROUSEL ARROWS -->
+        <button type="button" class="carousel-btn carousel-prev" id="prevBtn" aria-label="Previous slide">&#10094;</button>
+        <button type="button" class="carousel-btn carousel-next" id="nextBtn" aria-label="Next slide">&#10095;</button>
+
+        <!-- CAROUSEL DOTS -->
+        <div class="carousel-dots" id="carouselDots">
+            <button type="button" class="dot active" data-index="0" aria-label="Slide 1"></button>
+            <button type="button" class="dot" data-index="1" aria-label="Slide 2"></button>
+            <button type="button" class="dot" data-index="2" aria-label="Slide 3"></button>
+        </div>
+
+    </section>
+
+    <!-- STATISTICS (Icons matched sa guidelines) -->
+    <section class="stats">
+    <div class="container stats-grid">
+
+        <div class="stat">
+            <div class="stat-icon"><i data-lucide="heart-handshake"></i></div>
+            <div><strong>125K+</strong><span>Donors</span></div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon"><i data-lucide="map-pin"></i></div>
+            <div><strong>125K+</strong><span>Donation Centers</span></div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon"><i data-lucide="users"></i></div>
+            <div><strong>125K+</strong><span>Families Assisted</span></div>
         </div>
 
     </div>
+</section>
+
+    <!-- FEATURED CENTERS + DISASTER AREAS -->
+    <section class="home-section">
+        <div class="container featured-grid">
+
+            <div>
+                <div class="section-head">
+                    <h2>Featured Donation Centers</h2>
+                    <a href="/pages/donation-center.html">View All</a>
+                </div>
+
+                <article class="feature-card">
+                    <div class="feature-img img-building">
+                        <img src="/assets/images/DSWD PH REGION/CEBU CITY 9.1.jpg" alt="DSWD Region VII – Central Visayas Cebu City" onerror="this.style.display='none'">
+                    </div>
+
+                    <div class="feature-body">
+                        <h3>DSWD Region VII – Central Visayas</h3>
+                        <p class="feature-meta" style="display:flex; align-items:center; gap:6px;">
+                            <i data-lucide="map-pin" style="width:16px;height:16px;"></i> Cebu City, Cebu
+                        </p>
+
+                        <div class="feature-foot">
+                            <span class="feature-status">Open • 8AM – 5PM</span>
+                            <a href="/pages/donation-map.html"
+                               class="btn btn-primary btn-sm"
+                               data-center-id="dswd-cebu">View on Map</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div>
+                <div class="section-head">
+                    <h2>Featured Disaster-Affected Areas</h2>
+                    <a href="/pages/donation-needs.html">View All</a>
+                </div>
+
+                <article class="feature-card">
+                    <div class="feature-img img-disaster">
+                        <img src="/assets/images/affected/talisay.webp" alt="Talisay, Cebu" onerror="this.style.display='none'">
+                    </div>
+
+                    <div class="feature-body">
+                        <h3>Talisay, Cebu</h3>
+                        <p class="feature-meta" style="display:flex; align-items:center; gap:6px;">
+                            <i data-lucide="alert-triangle" style="width:16px;height:16px; color: var(--orange);"></i> High Priority
+                        </p>
+
+                        <div class="feature-foot">
+                            <span class="feature-status warn">Urgent Assistance Needed</span>
+                            <a href="/pages/donation-needs.html" class="btn btn-primary btn-sm">View Details</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- DONATION CATEGORIES (Icons matched sa guidelines) -->
+    <section class="home-section categories">
+        <div class="container">
+
+            <div class="section-head">
+                <h2>Donation Categories</h2>
+            </div>
+
+            <div class="cat-grid">
+
+                <a href="pages/donation-guidelines.html" class="cat">
+                    <span class="ico"><i data-lucide="utensils" style="width: 36px; height: 36px; color: var(--navy);"></i></span>
+                    <span class="name">Food &amp; Beverages</span>
+                </a>
+
+                <a href="pages/donation-guidelines.html" class="cat">
+                    <span class="ico"><i data-lucide="shirt" style="width: 36px; height: 36px; color: var(--navy);"></i></span>
+                    <span class="name">Clothing</span>
+                </a>
+
+                <a href="pages/donation-guidelines.html" class="cat">
+                    <span class="ico"><i data-lucide="briefcase-medical" style="width: 36px; height: 36px; color: var(--navy);"></i></span>
+                    <span class="name">Medical Supplies</span>
+                </a>
+
+                <a href="pages/donation-guidelines.html" class="cat">
+                    <span class="ico"><i data-lucide="house" style="width: 36px; height: 36px; color: var(--navy);"></i></span>
+                    <span class="name">Household Essentials</span>
+                </a>
+
+                <a href="pages/donation-guidelines.html" class="cat">
+                    <span class="ico"><i data-lucide="hand-heart" style="width: 36px; height: 36px; color: var(--navy);"></i></span>
+                    <span class="name">Hygiene Kits</span>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="home-section how">
+        <div class="container">
+
+            <h2>How It Works</h2>
+            <p>It's easy to help. Just follow these simple steps.</p>
+
+            <div class="steps">
+
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <h3>Find a Donation Center</h3>
+                    <p>Search for the nearest center on the map.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <h3>Check Donation Needs</h3>
+                    <p>See which items are needed most.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <h3>Prepare Your Donation</h3>
+                    <p>Pack items that are clean and in good condition.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-num">4</div>
+                    <h3>Make a Difference</h3>
+                    <p>Drop off your donation and help a family in need.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
 </main>
 
-<!-- FOOTER -->
+<!-- FOOTER (Icons added) -->
 <footer>
     <div class="container">
+
         <div class="foot-grid">
+
             <div>
                 <div class="logo">
-                    <img src="../assets/images/logo.jpg" alt="DSWD Logo" class="logo-mark">
+                    <img src="assets/images/logo.jpg" alt="DSWD Logo" class="logo-mark">
                     <span>DSWD</span>
                 </div>
                 <p>Department of Social Welfare and Development</p>
             </div>
+
             <div>
                 <h4>Quick Links</h4>
                 <ul>
-                    <li><a href="../index.html">Home</a></li>
-                    <li><a href="about-us.html">About Us</a></li>
-                    <li><a href="donation-center.html">Donation Centers</a></li>
-                    <li><a href="donation-needs.html">Donation Needs</a></li>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="pages/about-us.html">About Us</a></li>
+                    <li><a href="pages/donation-center.html">Donation Centers</a></li>
+                    <li><a href="pages/donation-needs.html">Donation Needs</a></li>
                 </ul>
             </div>
+
             <div>
                 <h4>Contact Us</h4>
                 <ul>
@@ -125,6 +305,7 @@
                     <li style="display:flex; align-items:center; gap:8px;"><i data-lucide="map-pin" style="width:16px;height:16px;"></i> IBP Road, Constitution Hills, Quezon City</li>
                 </ul>
             </div>
+
             <div>
                 <h4>Follow Us</h4>
                 <div class="socials">
@@ -133,257 +314,19 @@
                     <a href="#" aria-label="X" aria-disabled="true">X</a>
                 </div>
             </div>
+
         </div>
-        <p class="copyright">&copy; UNIT V | DSWD DONATION DRIVE.</p>
+
+        <p class="copyright">
+            &copy; UNIT V | DSWD DONATION DRIVE.
+        </p>
+
     </div>
 </footer>
-
-<!-- REQUEST MODAL (Ito lang ang natirang modal) -->
-<div class="modal-backdrop" id="requestModal">
-    <div class="modal-box" style="max-width: 500px;">
-        <div class="modal-head">
-            <strong>Request for Assistance</strong>
-            <button type="button" class="modal-close" onclick="document.getElementById('requestModal').classList.remove('open'); document.body.style.overflow='';">&times;</button>
-        </div>
-        <div style="padding: 24px; overflow-y: auto; max-height: 70vh;">
-            <form id="requestForm">
-                <div class="form-field">
-                    <label>Area / Barangay Name <span class="req">*</span></label>
-                    <input type="text" id="reqArea" required placeholder="e.g. Brgy. San Isidro">
-                </div>
-                <div class="form-field">
-                    <label>City / Municipality <span class="req">*</span></label>
-                    <input type="text" id="reqCity" required placeholder="e.g. Cebu City">
-                </div>
-                <div class="form-field">
-                    <label>Priority Level <span class="req">*</span></label>
-                    <select id="reqPriority" required>
-                        <option value="High">High Priority</option>
-                        <option value="Medium">Medium Priority</option>
-                        <option value="Low">Low Priority</option>
-                    </select>
-                </div>
-                <div class="form-field">
-                    <label>Needed Items (comma separated) <span class="req">*</span></label>
-                    <input type="text" id="reqNeeds" required placeholder="e.g. Food, Water, Blankets">
-                </div>
-                <div class="form-field">
-                    <label>Situation / Reason <span class="req">*</span></label>
-                    <textarea id="reqReason" required style="min-height: 80px;" placeholder="Describe the situation..."></textarea>
-                </div>
-                <div class="form-field">
-                    <label>Upload Picture of the Situation</label>
-                    <input type="file" id="reqImageFile" accept="image/*">
-                    <small style="display:block; font-size:11.5px; color:#5b6480; margin-top:4px;">
-                        Ito ang lalabas sa modal bilang ebidensya ng pangyayari.
-                    </small>
-                </div>
-                <div class="form-field">
-                    <label>Nearest DSWD Region <span class="req">*</span></label>
-                    <select id="reqRegion" required>
-                        <option value="">Select region…</option>
-                        <option value="Region I - Ilocos Region - San Fernando City, La Union">Region I – Ilocos</option>
-                        <option value="Region II - Cagayan Valley - Tuguegarao City, Cagayan">Region II – Cagayan Valley</option>
-                        <option value="Region III - Central Luzon - San Fernando City, Pampanga">Region III – Central Luzon</option>
-                        <option value="Region IV-A - CALABARZON - Muntinlupa City">Region IV-A – CALABARZON</option>
-                        <option value="Region IV-B - MIMAROPA - Manila">Region IV-B – MIMAROPA</option>
-                        <option value="Region V - Bicol Region - Legazpi City, Albay">Region V – Bicol</option>
-                        <option value="Region VI - Western Visayas - Iloilo City">Region VI – Western Visayas</option>
-                        <option value="Region VII - Central Visayas - Cebu City">Region VII – Central Visayas</option>
-                        <option value="Region VIII - Eastern Visayas - Palo, Leyte">Region VIII – Eastern Visayas</option>
-                        <option value="Region IX - Zamboanga Peninsula - Zamboanga City">Region IX – Zamboanga Peninsula</option>
-                        <option value="Region X - Northern Mindanao - Cagayan de Oro City">Region X – Northern Mindanao</option>
-                        <option value="Region XI - Davao Region - Davao City">Region XI – Davao</option>
-                        <option value="Region XII - SOCCSKSARGEN - Koronadal City">Region XII – SOCCSKSARGEN</option>
-                        <option value="Region CAR - Cordillera Administrative Region - Baguio City">CAR – Cordillera</option>
-                        <option value="Region CARAGA - Caraga Region - Butuan City">CARAGA</option>
-                        <option value="Region NCR - National Capital Region - Metro Manila">NCR – Metro Manila</option>
-                    </select>
-                </div>
-                <div class="form-field">
-                <label>Latitude <span class="req">*</span></label>
-                <input type="number" id="reqLat" step="any" required placeholder="e.g. 10.3157" value="14.5995">
-                </div>
-                <div class="form-field">
-                <label>Longitude <span class="req">*</span></label>
-                <input type="number" id="reqLng" step="any" required placeholder="e.g. 123.8854" value="120.9842">
-                </div>
-                <p style="font-size: 11px; color: #5b6480; margin-top: -10px; margin-bottom: 15px;">
-                Tip: Pumunta sa Google Maps, i-right click ang eksaktong lokasyon, at kopyahin ang coordinates.
-                </p>
-                <button type="submit" class="form-submit" style="margin-top: 10px;">Submit Request</button>
-            </form>
-        </div>
-    </div>
-</div>
 
 <!-- SCRIPTS -->
 <script src="https://unpkg.com/lucide@latest"></script>
 <script>if (window.lucide) lucide.createIcons();</script>
-<script src="../assets/js/main.js"></script>
-
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-
-    var defaultAreas = [
-        { id: "talisay-cebu", name: "Talisay, Cebu", location: "Cebu, Philippines", priority: "High", status: "High Priority — 420 families affected", needs: ["Food", "Water", "Clothes", "Blankets"], lat: 10.2447, lng: 123.8494, region: "Region VII - Central Visayas - Cebu City", image: "../assets/images/affected/talisay.webp", desc: "Malakas na bagyo ang tumama sa Talisay, Cebu. Maraming pamilya ang nawalan ng tirahan at kailangan ng agarang tulong para sa pagkain, tubig, at damit." },
-        { id: "bogo-cebu", name: "Bogo, Cebu", location: "Cebu, Philippines", priority: "Medium", status: "Medium Priority — 215 families affected", needs: ["Hygiene Kits", "Medical Supplies"], lat: 11.0517, lng: 124.0055, region: "Region VII - Central Visayas - Cebu City", image: "../assets/images/affected/philippines-earthquake-bogo-city-cebu.jpg", desc: "Baha dulot ng malakas na pag-ulan ang nakaapekto sa Bogo. Kailangan ng hygiene kits at medical supplies para sa mga nasalanta." },
-        { id: "catbalogan-samar", name: "Catbalogan, Samar", location: "Samar, Philippines", priority: "Low", status: "Low Priority — 130 families affected", needs: ["Food", "Water"], lat: 11.7753, lng: 124.8861, region: "Region VIII - Eastern Visayas - Palo, Leyte", image: "../assets/images/affected/catbalogan,samar.webp", desc: "Landslide ang nangyari sa ilang barangay ng Catbalogan. Kailangan ng pagkain at malinis na tubig." },
-        { id: "polomolok-south-cotabato", name: "Polomolok, South Cotabato", location: "South Cotabato, Philippines", priority: "High", status: "High Priority — 310 families affected", needs: ["Water", "Food", "Household Essentials"], lat: 6.2198, lng: 125.0637, region: "Region XII - SOCCSKSARGEN - Koronadal City", image: "../assets/images/affected/polomolok.jpg", desc: "Tagtuyot ang nararanasan sa Polomolok. Kailangan ng tubig, pagkain, at household essentials." },
-        { id: "tuguegarao-cagayan", name: "Tuguegarao City, Cagayan", location: "Cagayan, Philippines", priority: "High", status: "High Priority — 540 families affected", needs: ["Food", "Drinking Water", "Tarpaulins"], lat: 17.6132, lng: 121.7270, region: "Region II - Cagayan Valley - Tuguegarao City, Cagayan", image: "../assets/images/affected/tugegarao.webp", desc: "Malawakang pagbaha ang nangyari sa Tuguegarao dahil sa malakas na bagyo. Maraming pamilya ang nangangailangan ng tulong." },
-        { id: "naga-camarines-sur", name: "Naga City, Camarines Sur", location: "Camarines Sur, Philippines", priority: "High", status: "High Priority — 480 families affected", needs: ["Food", "Hygiene Kits", "Blankets"], lat: 13.6218, lng: 123.1948, region: "Region V - Bicol Region - Legazpi City, Albay", image: "../assets/images/affected/camsur.jpg", desc: "Bagyong tumama sa Naga City ang nagdulot ng matinding pagbaha. Kailangan ng agarang tulong para sa mga apektadong pamilya." },
-        { id: "catarman-northern-samar", name: "Catarman, Northern Samar", location: "Northern Samar, Philippines", priority: "High", status: "High Priority — 390 families affected", needs: ["Food", "Water", "Medical Supplies"], lat: 12.4989, lng: 124.6377, region: "Region VIII - Eastern Visayas - Palo, Leyte", image: "../assets/images/affected/catarman.jpg", desc: "Malakas na hangin at pag-ulan ang tumama sa Catarman. Kailangan ng food, water, at medical supplies." },
-        { id: "guiuan-eastern-samar", name: "Guiuan, Eastern Samar", location: "Eastern Samar, Philippines", priority: "Medium", status: "Medium Priority — 260 families affected", needs: ["Clothes", "Blankets", "Hygiene Kits"], lat: 11.0333, lng: 125.7247, region: "Region VIII - Eastern Visayas - Palo, Leyte", image: "../assets/images/affected/landslide-Eastern-Samar.jpg", desc: "Pagguho ng lupa ang nangyari sa ilang lugar sa Guiuan. Kailangan ng damit, kumot, at hygiene kits." },
-        { id: "vigan-ilocos-sur", name: "Vigan City, Ilocos Sur", location: "Ilocos Sur, Philippines", priority: "Medium", status: "Medium Priority — 195 families affected", needs: ["Food", "Water", "Roof Tarps"], lat: 17.5747, lng: 120.3869, region: "Region I - Ilocos Region - San Fernando City, La Union", image: "../assets/images/affected/vigan.webp", desc: "Malakas na bagyo ang sumira sa mga bahay sa Vigan. Kailangan ng roof tarps at pagkain." },
-        { id: "dagupan-pangasinan", name: "Dagupan City, Pangasinan", location: "Pangasinan, Philippines", priority: "Medium", status: "Medium Priority — 240 families affected", needs: ["Food", "Hygiene Kits", "Mosquito Nets"], lat: 16.0433, lng: 120.3333, region: "Region I - Ilocos Region - San Fernando City, La Union", image: "../assets/images/affected/dagupan.png", desc: "Baha ang naranasan sa Dagupan. Kailangan ng pagkain, hygiene kits, at mosquito nets." },
-        { id: "calapan-oriental-mindoro", name: "Calapan City, Oriental Mindoro", location: "Oriental Mindoro, Philippines", priority: "Medium", status: "Medium Priority — 205 families affected", needs: ["Food", "Water", "Medical Supplies"], lat: 13.4117, lng: 121.1803, region: "Region IV-B - MIMAROPA - Manila", image: "../assets/images/affected/mindoro.jpg", desc: "Bagyo at pagbaha ang nakaapekto sa Calapan. Kailangan ng food, water, at medical supplies." },
-        { id: "roxas-capiz", name: "Roxas City, Capiz", location: "Capiz, Philippines", priority: "Low", status: "Low Priority — 145 families affected", needs: ["Hygiene Kits", "Clothes"], lat: 11.5853, lng: 122.7511, region: "Region VI - Western Visayas - Iloilo City", image: "../assets/images/affected/roxas.jpg", desc: "Malakas na hangin ang tumama sa Roxas City. Kailangan ng hygiene kits at damit." },
-        { id: "iligan-lanao", name: "Iligan City, Lanao del Norte", location: "Lanao del Norte, Philippines", priority: "Medium", status: "Medium Priority — 275 families affected", needs: ["Food", "Blankets", "Water"], lat: 8.2280, lng: 124.2452, region: "Region X - Northern Mindanao - Cagayan de Oro City", image: "../assets/images/affected/lanao.jpeg", desc: "Baha ang nangyari sa Iligan dahil sa malakas na ulan. Kailangan ng pagkain, kumot, at tubig." },
-        { id: "mati-davao-oriental", name: "Mati City, Davao Oriental", location: "Davao Oriental, Philippines", priority: "Low", status: "Low Priority — 120 families affected", needs: ["Medical Supplies", "Food"], lat: 6.9551, lng: 126.2166, region: "Region XI - Davao Region - Davao City", image: "../assets/images/affected/mati.avif", desc: "Bagyo ang tumama sa Mati. Kailangan ng medical supplies at pagkain." },
-        { id: "baguio-benguet", name: "Baguio City, Benguet", location: "Benguet, Philippines", priority: "Low", status: "Low Priority — 160 families affected", needs: ["Blankets", "Warm Clothes", "Food"], lat: 16.4023, lng: 120.5960, region: "Region CAR - Cordillera Administrative Region - Baguio City", image: "../assets/images/affected/baguio.png", desc: "Malamig na panahon at pagguho ang naranasan sa Baguio. Kailangan ng kumot, mainit na damit, at pagkain." },
-        { id: "marikina-metro-manila", name: "Marikina City, Metro Manila", location: "Metro Manila, Philippines", priority: "High", status: "High Priority — 510 families affected", needs: ["Food", "Drinking Water", "Hygiene Kits"], lat: 14.6507, lng: 121.1029, region: "Region NCR - National Capital Region - Metro Manila", image: "../assets/images/affected/marikina.avif", desc: "Malawakang pagbaha ang nangyari sa Marikina dahil sa malakas na bagyo. Maraming pamilya ang lubos na naapektuhan." }
-    ];
-
-    // REQUEST FORM SUBMIT
-    var requestForm = document.getElementById('requestForm');
-    if (requestForm) {
-        requestForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            var fileInput = document.getElementById('reqImageFile');
-            var file = fileInput && fileInput.files ? fileInput.files[0] : null;
-
-            function saveRequest(imageDataUrl) {
-                var newRequest = {
-                    id: 'req-' + Date.now(),
-                    name: document.getElementById('reqArea').value,
-                    location: document.getElementById('reqCity').value,
-                    priority: document.getElementById('reqPriority').value,
-                    needs: document.getElementById('reqNeeds').value.split(',').map(function(s){return s.trim();}).filter(Boolean),
-                    reason: document.getElementById('reqReason').value,
-                    desc: document.getElementById('reqReason').value,
-                    // KINUKUHA NA NATIN ANG TOTOONG LAT AT LNG
-                    lat: parseFloat(document.getElementById('reqLat').value) || 14.5995,
-                    lng: parseFloat(document.getElementById('reqLng').value) || 120.9842,
-                    region: document.getElementById('reqRegion').value,
-                    image: imageDataUrl || "../assets/images/disaster-areas/needs-hero.jpg",
-                    status: 'Active Request'
-                };
-                var approved = JSON.parse(localStorage.getItem('dswd_approved_requests') || '[]');
-                approved.unshift(newRequest);
-                localStorage.setItem('dswd_approved_requests', JSON.stringify(approved));
-
-                alert('Request submitted successfully! It will now appear on the list and map.');
-                requestForm.reset();
-                document.getElementById('requestModal').classList.remove('open');
-                document.body.style.overflow = '';
-                loadAllNeeds();
-            }
-
-            if (file) {
-                var reader = new FileReader();
-                reader.onload = function(ev) { saveRequest(ev.target.result); };
-                reader.readAsDataURL(file);
-            } else {
-                saveRequest(null);
-            }
-        });
-    }
-
-    // RENDER CARDS
-    function loadAllNeeds() {
-        var container = document.getElementById('needsListContainer');
-        if (!container) return;
-
-        var approvedAreas = JSON.parse(localStorage.getItem('dswd_approved_requests') || '[]');
-        var allAreas = approvedAreas.concat(defaultAreas);
-
-        container.innerHTML = '';
-
-        allAreas.forEach(function(area) {
-            var badgeClass = area.priority === 'High' ? 'priority-high' : (area.priority === 'Medium' ? 'priority-medium' : 'priority-low');
-            
-            var link = document.createElement('a');
-            link.className = 'need-card';
-            // PAPUNTA SA MAP NA MAY DALANG ID
-            link.href = 'donation-map.html?area=' + encodeURIComponent(area.id); 
-            link.style.display = 'flex';
-
-            link.setAttribute('data-priority', area.priority);
-            var needsStr = area.needs.join(', ');
-
-            link.innerHTML = `
-                <div class="need-img-wrap">
-                    <img src="${area.image}" alt="${area.name}" onerror="this.style.display='none'">
-                </div>
-                <div class="need-body">
-                    <div class="need-title-row">
-                        <h2>${area.name}</h2>
-                        <span class="priority-badge ${badgeClass}">${area.priority} Priority</span>
-                    </div>
-                    <p class="need-location" style="display:flex; align-items:center; gap:6px;">
-                        <i data-lucide="map-pin" style="width:16px;height:16px;"></i> ${area.location}
-                    </p>
-                    <p class="need-items"><strong>Needs:</strong> ${needsStr}</p>
-                </div>
-            `;
-            container.appendChild(link);
-        });
-
-        if (window.lucide) lucide.createIcons();
-        applySearchAndFilter();
-    }
-
-    // SEARCH + FILTER
-    var currentPriority = 'all';
-    function applySearchAndFilter() {
-        var container = document.getElementById('needsListContainer');
-        if (!container) return;
-        var searchInput = document.getElementById('needsSearch');
-        var q = (searchInput ? searchInput.value : '').toLowerCase().trim();
-        var cards = container.querySelectorAll('.need-card');
-        var visible = 0;
-
-        cards.forEach(function (card) {
-            var text = card.textContent.toLowerCase();
-            var cardPriority = (card.getAttribute('data-priority') || '').trim();
-            var okSearch = q === '' || text.indexOf(q) !== -1;
-            var okPriority = currentPriority === 'all' || cardPriority === currentPriority;
-            var show = okSearch && okPriority;
-            card.style.display = show ? 'flex' : 'none';
-            if (show) visible++;
-        });
-
-        var existing = container.querySelector('.empty-state');
-        if (visible === 0) {
-            if (!existing) {
-                var div = document.createElement('div');
-                div.className = 'empty-state';
-                div.setAttribute('role', 'status');
-                div.textContent = 'No affected areas match your search or filter.';
-                container.appendChild(div);
-            }
-        } else if (existing) {
-            existing.remove();
-        }
-    }
-
-    var searchInput = document.getElementById('needsSearch');
-    if (searchInput) searchInput.addEventListener('input', applySearchAndFilter);
-
-    var tabs = document.querySelectorAll('.filter-tab[data-priority]');
-    tabs.forEach(function (tab) {
-        tab.addEventListener('click', function () {
-            tabs.forEach(function (t) { t.classList.remove('active'); });
-            tab.classList.add('active');
-            currentPriority = tab.getAttribute('data-priority') || 'all';
-            applySearchAndFilter();
-        });
-    });
-
-    // START
-    loadAllNeeds();
-});
-</script>
-
+<script src="assets/js/main.js"></script>
 </body>
 </html>
