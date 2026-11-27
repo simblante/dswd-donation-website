@@ -200,6 +200,17 @@
                         <option value="Region NCR - National Capital Region - Metro Manila">NCR – Metro Manila</option>
                     </select>
                 </div>
+                <div class="form-field">
+                <label>Latitude <span class="req">*</span></label>
+                <input type="number" id="reqLat" step="any" required placeholder="e.g. 10.3157" value="14.5995">
+                </div>
+                <div class="form-field">
+                <label>Longitude <span class="req">*</span></label>
+                <input type="number" id="reqLng" step="any" required placeholder="e.g. 123.8854" value="120.9842">
+                </div>
+                <p style="font-size: 11px; color: #5b6480; margin-top: -10px; margin-bottom: 15px;">
+                Tip: Pumunta sa Google Maps, i-right click ang eksaktong lokasyon, at kopyahin ang coordinates.
+                </p>
                 <button type="submit" class="form-submit" style="margin-top: 10px;">Submit Request</button>
             </form>
         </div>
@@ -250,7 +261,9 @@ document.addEventListener('DOMContentLoaded', function() {
                     needs: document.getElementById('reqNeeds').value.split(',').map(function(s){return s.trim();}).filter(Boolean),
                     reason: document.getElementById('reqReason').value,
                     desc: document.getElementById('reqReason').value,
-                    lat: 14.5995, lng: 120.9842,
+                    // KINUKUHA NA NATIN ANG TOTOONG LAT AT LNG
+                    lat: parseFloat(document.getElementById('reqLat').value) || 14.5995,
+                    lng: parseFloat(document.getElementById('reqLng').value) || 120.9842,
                     region: document.getElementById('reqRegion').value,
                     image: imageDataUrl || "../assets/images/disaster-areas/needs-hero.jpg",
                     status: 'Active Request'
@@ -276,7 +289,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // RENDER CARDS (Walang Button, Buong Card ay Link)
+    // RENDER CARDS
     function loadAllNeeds() {
         var container = document.getElementById('needsListContainer');
         if (!container) return;
@@ -289,11 +302,11 @@ document.addEventListener('DOMContentLoaded', function() {
         allAreas.forEach(function(area) {
             var badgeClass = area.priority === 'High' ? 'priority-high' : (area.priority === 'Medium' ? 'priority-medium' : 'priority-low');
             
-            // GINAGAWA NATING <a> TAG ANG BUONG CARD PARA MAG-REDIRECT SA MAP
             var link = document.createElement('a');
             link.className = 'need-card';
-            link.href = 'donation-map.html?area=' + encodeURIComponent(area.id);
-            link.style.display = 'flex'; // Para manatili ang layout
+            // PAPUNTA SA MAP NA MAY DALANG ID
+            link.href = 'donation-map.html?area=' + encodeURIComponent(area.id); 
+            link.style.display = 'flex';
 
             link.setAttribute('data-priority', area.priority);
             var needsStr = area.needs.join(', ');
