@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSWD DONATION PLATFORM | HOME</title>
+    <!-- INayos ang paths: tinanggal ang "/" sa unahan para maging relative -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="icon" href="assets/images/logo.jpg">
+</head>
+<body>
+
+<!-- HEADER -->
+<!-- HEADER -->
+<header>
+    <div class="container nav">
+        
+        <!-- KALIWA: Logo at Burger (Magkatabi) -->
+        <div class="nav-left">
+            <a href="index.html" class="logo">
+                <img src="assets/images/logo.jpg" alt="DSWD Logo" class="logo-mark">
+                <span>DSWD DONATION</span>
+            </a>
+            
+            <!-- Burger Icon -->
+            <button id="navToggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+
+        <!-- KANAN: Navigation Links -->
+        <nav class="nav-menu">
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="pages/about-us.html">About Us</a></li>
+                <li><a href="pages/donation-center.html">Donation Centers</a></li>
+                <li><a href="pages/donation-map.html">Map</a></li>
+                <li><a href="pages/donation-needs.html">Donation Needs</a></li>
+                <li><a href="pages/donation-guidelines.html">Guidelines</a></li>
+                <li><a href="pages/donate.html">Donate</a></li>
+                <li><a href="pages/contact-us.html">Contact</a></li>
+            </ul>
+        </nav>
+
+    </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<main>
+
+    <!-- HERO CAROUSEL -->
+    <section class="hero-carousel">
+
+        <div class="carousel-track" id="carouselTrack">
+
+            <!-- SLIDE 1 -->
+            <div class="carousel-slide">
+                <img src="assets/images/carousel-1.jpeg" alt="" class="carousel-img" onerror="this.style.display='none'">
+
+                <div class="hero-content">
+                    <h1>Give Hope. Share Kindness. Save Lives.</h1>
+                    <p>Your donations can bring hope and support to families affected by disasters and emergencies.</p>
+
+                    <div class="hero-actions">
+                        <a href="/pages/donate.html" class="btn btn-primary">Donate Now</a>
+                        <a href="/pages/about-us.html" class="btn btn-secondary">Learn More</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 2 -->
+            <div class="carousel-slide">
+                <img src="assets/images/carousel-2.jpeg" alt="" class="carousel-img" onerror="this.style.display='none'">
+
+                <div class="hero-content">
+                    <h1>Rapid Relief for Disaster-Hit Families.</h1>
+                    <p>Track urgent supply needs and send aid directly to verified DSWD donation centers.</p>
+
+                    <div class="hero-actions">
+                        <a href="/pages/donation-needs.html" class="btn btn-primary">Check Urgent Needs</a>
+                        <a href="/pages/donate.html" class="btn btn-secondary">Donate Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 3 -->
+            <div class="carousel-slide">
+                <img src="assets/images/carousel-3.jpeg" alt="" class="carousel-img" onerror="this.style.display='none'">
+
+                <div class="hero-content">
+                    <h1>Transparent &amp; Organized Aid Delivery.</h1>
+                    <p>Follow our donation guidelines to ensure every relief pack reaches families safely.</p>
+
+                    <div class="hero-actions">
+                        <a href="pages/donation-guidelines.html" class="btn btn-primary">Read Guidelines</a>
+                        <a href="pages/about-us.html" class="btn btn-secondary">Learn About Us</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- CAROUSEL ARROWS -->
+        <button type="button" class="carousel-btn carousel-prev" id="prevBtn" aria-label="Previous slide">&#10094;</button>
+        <button type="button" class="carousel-btn carousel-next" id="nextBtn" aria-label="Next slide">&#10095;</button>
+
+        <!-- CAROUSEL DOTS -->
+        <div class="carousel-dots" id="carouselDots">
+            <button type="button" class="dot active" data-index="0" aria-label="Slide 1"></button>
+            <button type="button" class="dot" data-index="1" aria-label="Slide 2"></button>
+            <button type="button" class="dot" data-index="2" aria-label="Slide 3"></button>
+        </div>
+
+    </section>
+
+    <!-- STATISTICS (Icons matched sa guidelines) -->
+    <section class="stats">
+    <div class="container stats-grid">
+
+        <div class="stat">
+            <div class="stat-icon"><i data-lucide="heart-handshake"></i></div>
+            <div><strong>125K+</strong><span>Donors</span></div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon"><i data-lucide="map-pin"></i></div>
+            <div><strong>125K+</strong><span>Donation Centers</span></div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon"><i data-lucide="users"></i></div>
+            <div><strong>125K+</strong><span>Families Assisted</span></div>
+        </div>
+
+    </div>
+</section>
+
+    <!-- FEATURED CENTERS + DISASTER AREAS -->
+    <section class="home-section">
+        <div class="container featured-grid">
+
+            <div>
+                <div class="section-head">
+                    <h2>Featured Donation Centers</h2>
+                    <a href="pages/donation-center.html">View All</a>
+                </div>
+
+                <article class="feature-card">
+                    <div class="feature-img img-building">
+                        <img src="assets/images/DSWD PH REGION/CEBU CITY 9.1.jpg" alt="DSWD Region VII – Central Visayas Cebu City" onerror="this.style.display='none'">
+                    </div>
+
+                    <div class="feature-body">
+                        <h3>DSWD Region VII – Central Visayas</h3>
+                        <p class="feature-meta" style="display:flex; align-items:center; gap:6px;">
+                            <i data-lucide="map-pin" style="width:16px;height:16px;"></i> Cebu City, Cebu
+                        </p>
+
+                        <div class="feature-foot">
+                            <span class="feature-status">Open • 8AM – 5PM</span>
+                            <a href="pages/donation-map.html#center=dswd-cebu"
+                               class="btn btn-primary btn-sm"
+                               data-center-id="dswd-cebu">View on Map</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div>
+                <div class="section-head">
+                    <h2>Featured Disaster-Affected Areas</h2>
+                    <a href="pages/donation-needs.html">View All</a>
+                </div>
+
+                <article class="feature-card">
+                    <div class="feature-img img-disaster">
+                        <img src="assets/images/affected/talisay.webp" alt="Talisay, Cebu" onerror="this.style.display='none'">
+                    </div>
+
+                    <div class="feature-body">
+                        <h3>Talisay, Cebu</h3>
+                        <p class="feature-meta" style="display:flex; align-items:center; gap:6px;">
+                            <i data-lucide="alert-triangle" style="width:16px;height:16px; color: var(--orange);"></i> High Priority
+                        </p>
+
+                        <div class="feature-foot">
+                            <span class="feature-status warn">Urgent Assistance Needed</span>
+                            <a href="pages/donation-needs.html" class="btn btn-primary btn-sm">View Details</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- DONATION CATEGORIES (Icons matched sa guidelines) -->
+    <section class="home-section categories">
+        <div class="container">
+
+            <div class="section-head">
+                <h2>Donation Categories</h2>
+            </div>
+
+            <div class="cat-grid">
+
+                <a href="pages/donation-guidelines.html" class="cat">
+                    <span class="ico"><i data-lucide="utensils" style="width: 36px; height: 36px; color: var(--navy);"></i></span>
+                    <span class="name">Food &amp; Beverages</span>
+                </a>
+
+                <a href="pages/donation-guidelines.html" class="cat">
+                    <span class="ico"><i data-lucide="shirt" style="width: 36px; height: 36px; color: var(--navy);"></i></span>
+                    <span class="name">Clothing</span>
+                </a>
+
+                <a href="pages/donation-guidelines.html" class="cat">
+                    <span class="ico"><i data-lucide="briefcase-medical" style="width: 36px; height: 36px; color: var(--navy);"></i></span>
+                    <span class="name">Medical Supplies</span>
+                </a>
+
+                <a href="pages/donation-guidelines.html" class="cat">
+                    <span class="ico"><i data-lucide="house" style="width: 36px; height: 36px; color: var(--navy);"></i></span>
+                    <span class="name">Household Essentials</span>
+                </a>
+
+                <a href="pages/donation-guidelines.html" class="cat">
+                    <span class="ico"><i data-lucide="hand-heart" style="width: 36px; height: 36px; color: var(--navy);"></i></span>
+                    <span class="name">Hygiene Kits</span>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="home-section how">
+        <div class="container">
+
+            <h2>How It Works</h2>
+            <p>It's easy to help. Just follow these simple steps.</p>
+
+            <div class="steps">
+
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <h3>Find a Donation Center</h3>
+                    <p>Search for the nearest center on the map.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <h3>Check Donation Needs</h3>
+                    <p>See which items are needed most.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <h3>Prepare Your Donation</h3>
+                    <p>Pack items that are clean and in good condition.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-num">4</div>
+                    <h3>Make a Difference</h3>
+                    <p>Drop off your donation and help a family in need.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- FOOTER (Icons added) -->
+<footer>
+    <div class="container">
+
+        <div class="foot-grid">
+
+            <div>
+                <div class="logo">
+                    <img src="assets/images/logo.jpg" alt="DSWD Logo" class="logo-mark">
+                    <span>DSWD</span>
+                </div>
+                <p>Department of Social Welfare and Development</p>
+            </div>
+
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="pages/about-us.html">About Us</a></li>
+                    <li><a href="pages/donation-center.html">Donation Centers</a></li>
+                    <li><a href="pages/donation-needs.html">Donation Needs</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Contact Us</h4>
+                <ul>
+                    <li style="display:flex; align-items:center; gap:8px;"><i data-lucide="phone" style="width:16px;height:16px;"></i> (02) 8921-6141</li>
+                    <li style="display:flex; align-items:center; gap:8px;"><i data-lucide="mail" style="width:16px;height:16px;"></i> feedback@dswd.gov.ph</li>
+                    <li style="display:flex; align-items:center; gap:8px;"><i data-lucide="map-pin" style="width:16px;height:16px;"></i> IBP Road, Constitution Hills, Quezon City</li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Follow Us</h4>
+                <div class="socials">
+                    <a href="#" aria-label="Facebook" aria-disabled="true">f</a>
+                    <a href="#" aria-label="YouTube" aria-disabled="true">▶</a>
+                    <a href="#" aria-label="X" aria-disabled="true">X</a>
+                </div>
+            </div>
+
+        </div>
+
+        <p class="copyright">
+            &copy; UNIT V | DSWD DONATION DRIVE.
+        </p>
+
+    </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>if (window.lucide) lucide.createIcons();</script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "isSampleData": true,
+  "disclaimer": "Sample data for academic demonstration only.",
+  "categories": [
+    "Food",
+    "Water",
+    "Clothing",
+    "Hygiene Kits",
+    "Medical Supplies",
+    "Household Essentials",
+    "Blankets",
+    "Tarpaulins"
+  ]
+}

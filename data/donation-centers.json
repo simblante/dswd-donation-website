@@ -1,0 +1,56 @@
+{
+  "isSampleData": true,
+  "centers": [
+    {
+      "id": "dswd-ilocos", "name": "DSWD Ilocos Field Office", "region": "Region I", "regionLabel": "Region I – Ilocos Region", "city": "San Fernando City, La Union", "lat": 16.6159, "lng": 120.3209, "hours": "8AM - 5PM", "status": "open", "accepted": ["Food", "Water", "Clothes"], "image": "../assets/images/donation-center/region-1.jpg"
+    },
+    {
+      "id": "dswd-cagayan", "name": "DSWD Cagayan Office", "region": "Region II", "regionLabel": "Region II – Cagayan Valley", "city": "Tuguegarao City, Cagayan", "lat": 17.6132, "lng": 121.7270, "hours": "8AM - 5PM", "status": "open", "accepted": ["Food", "Hygiene Kits", "Blankets"], "image": "../assets/images/donation-center/region-2.jpg"
+    },
+    {
+      "id": "dswd-central-luzon", "name": "DSWD Central Luzon Office", "region": "Region III", "regionLabel": "Region III – Central Luzon", "city": "San Fernando City, Pampanga", "lat": 15.0594, "lng": 120.6567, "hours": "8AM - 5PM", "status": "open", "accepted": ["Food", "Clothes", "Water"], "image": "../assets/images/donation-center/region-3.jpg"
+    },
+    {
+      "id": "dswd-calabarzon", "name": "DSWD Calabarzon Office", "region": "Region IV-A", "regionLabel": "Region IV-A – CALABARZON", "city": "Muntinlupa City", "lat": 14.4081, "lng": 121.0415, "hours": "8AM - 5PM", "status": "open", "accepted": ["Food", "Clothes", "Hygiene Kits"], "image": "../assets/images/donation-center/region-4.jpg"
+    },
+    {
+      "id": "dswd-mimaropa", "name": "DSWD Mimaropa Field Office", "region": "Region IV-B", "regionLabel": "Region IV-B – MIMAROPA", "city": "Manila", "lat": 14.5764, "lng": 120.9922, "hours": "8AM - 5PM", "status": "open", "accepted": ["Food", "Water", "Medical Supplies"], "image": "../assets/images/donation-center/region-4b.jpg"
+    },
+    {
+      "id": "dswd-bicol", "name": "DSWD Bicol Office", "region": "Region V", "regionLabel": "Region V – Bicol Region", "city": "Legazpi City, Albay", "lat": 13.1391, "lng": 123.7438, "hours": "8AM - 5PM", "status": "open", "accepted": ["Food", "Water", "Household Essentials"], "image": "../assets/images/donation-center/region-5.jpg"
+    },
+    {
+      "id": "dswd-iloilo", "name": "DSWD Iloilo Office", "region": "Region VI", "regionLabel": "Region VI – Western Visayas", "city": "Iloilo City", "lat": 10.7202, "lng": 122.5621, "hours": "8AM - 5PM", "status": "open", "accepted": ["Food", "Clothes", "Hygiene Kits"], "image": "../assets/images/donation-center/region-6.jpg"
+    },
+    {
+      "id": "dswd-cebu", "name": "DSWD Cebu Office", "region": "Region VII", "regionLabel": "Region VII – Central Visayas", "city": "Cebu City", "lat": 10.3157, "lng": 123.8854, "hours": "8AM - 5PM", "status": "open", "accepted": ["Food", "Clothes", "Hygiene Kits"], "image": "../assets/images/donation-center/region-7.jpg"
+    },
+    {
+      "id": "dswd-palo", "name": "DSWD Palo Field Office", "region": "Region VIII", "regionLabel": "Region VIII – Eastern Visayas", "city": "Palo, Leyte", "lat": 11.1586, "lng": 124.9906, "hours": "8AM - 5PM", "status": "open", "accepted": ["Food", "Water", "Blankets"], "image": "../assets/images/donation-center/region-8.jpg"
+    },
+    {
+      "id": "dswd-zamboanga", "name": "DSWD Zamboanga Peninsula Office", "region": "Region IX", "regionLabel": "Region IX – Zamboanga Peninsula", "city": "Zamboanga City", "lat": 6.9214, "lng": 122.0790, "hours": "8AM - 5PM", "status": "open", "accepted": ["Food", "Medical Supplies", "Water"], "image": "../assets/images/donation-center/region-9.jpg"
+    },
+    {
+      "id": "dswd-northern-mindanao", "name": "DSWD Northern Mindanao Office", "region": "Region X", "regionLabel": "Region X – Northern Mindanao", "city": "Cagayan de Oro City", "lat": 8.4542, "lng": 124.6319, "hours": "8AM - 5PM", "status": "open", "accepted": ["Food", "Clothes", "Hygiene Kits"], "image": "../assets/images/donation-center/region-10.jpg"
+    },
+    {
+      "id": "dswd-davao", "name": "DSWD Davao Field Office", "region": "Region XI", "regionLabel": "Region XI – Davao Region", "city": "Davao City", "lat": 7.0731, "lng": 125.6128, "hours": "8AM - 5PM", "status": "open", "accepted": ["Food", "Medical Supplies", "Household Essentials"], "image": "../assets/images/donation-center/region-11.jpg"
+    },
+    {
+      "id": "dswd-soccsksargen", "name": "DSWD Soccsargen Field Office", "region": "Region XII", "regionLabel": "Region XII – SOCCSKSARGEN", "city": "Koronadal City", "lat": 6.5008, "lng": 124.8469, "hours": "8AM - 5PM", "status": "closed", "accepted": ["Food", "Medical Supplies"], "image": "../assets/images/donation-center/region-12.jpg"
+    },
+    {
+      "id": "dswd-car", "name": "DSWD CAR Field Office", "region": "CAR", "regionLabel": "CAR – Cordillera Administrative Region", "city": "Baguio City", "lat": 16.4023, "lng": 120.5960, "hours": "8AM - 5PM", "status": "open", "accepted": ["Food", "Blankets", "Clothes"], "image": "../assets/images/donation-center/CAR.jpg"
+    },
+    {
+      "id": "dswd-caraga", "name": "DSWD CARAGA Field Office", "region": "CARAGA", "regionLabel": "CARAGA – Caraga Region", "city": "Butuan City", "lat": 8.9475, "lng": 125.5406, "hours": "8AM - 5PM", "status": "open", "accepted": ["Food", "Water", "Hygiene Kits"], "image": "../assets/images/donation-center/caraga.jpg"
+    },
+    {
+      "id": "dswd-ncr", "name": "DSWD NCR Office", "region": "NCR", "regionLabel": "NCR – National Capital Region", "city": "Metro Manila", "lat": 14.5995, "lng": 120.9842, "hours": "8AM - 6PM", "status": "open", "accepted": ["Food", "Water", "Clothes", "Hygiene Kits"], "image": "../assets/images/donation-center/ncr.jpg"
+    },
+    {
+      "id": "dswd-nir", "name": "DSWD NIR Office", "region": "NIR", "regionLabel": "NIR – Negros Island Region", "city": "Dumaguete City", "lat": 9.3068, "lng": 123.3054, "hours": "8AM - 5PM", "status": "open", "accepted": ["Food", "Water", "Medical Supplies"], "image": "../assets/images/donation-center/nir.jpg"
+    }
+  ]
+}

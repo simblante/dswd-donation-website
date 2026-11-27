@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donation Map | DSWD</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <link rel="icon" href="../assets/images/logo.jpg">
+</head>
+<body>
+
+<!-- HEADER -->
+<header style="position: sticky; top: 0; z-index: 9999;">
+    <div class="container nav">
+        
+        <div class="nav-left">
+            <a href="../index.html" class="logo">
+                <img src="../assets/images/logo.jpg" alt="DSWD Logo" class="logo-mark">
+                <span>DSWD DONATION</span>
+            </a>
+            <button id="navToggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+
+        <nav class="nav-menu">
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About Us</a></li>
+                <li><a href="donation-center.html">Donation Centers</a></li>
+                <li><a href="donation-map.html" class="active">Map</a></li>
+                <li><a href="donation-needs.html">Donation Needs</a></li>
+                <li><a href="donation-guidelines.html">Guidelines</a></li>
+                <li><a href="donate.html">Donate</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+            </ul>
+        </nav>
+
+    </div>
+</header>
+
+<main>
+    <section class="page-hero">
+        <img src="../assets/images/map-banner.jpeg" alt="" class="page-hero-img" onerror="this.style.display='none'">
+        <div class="container page-hero-text">
+            <h1>Donation Map</h1>
+            <p>Find donation centers and disaster-affected areas across the Philippines.</p>
+        </div>
+    </section>
+
+    <section class="map-page">
+        <div class="container">
+            
+            <!-- BAGONG DAGDAG: TOTAL COUNTERS -->
+            <div style="display: flex; gap: 16px; margin-bottom: 20px; flex-wrap: wrap;">
+                <div style="background: #fff; padding: 16px 24px; border-radius: 10px; border: 1px solid var(--line); flex: 1; min-width: 200px; display: flex; align-items: center; gap: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.02);">
+                    <div style="width: 48px; height: 48px; background: #e8f0ff; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i data-lucide="building-2" style="color: #1F6FEB; width: 24px; height: 24px;"></i>
+                    </div>
+                    <div>
+                        <div style="font-size: 24px; font-weight: 700; color: #0B2D6B;" id="totalCenters">17</div>
+                        <div style="font-size: 13px; color: #5b6480;">Donation Centers</div>
+                    </div>
+                </div>
+
+                <div style="background: #fff; padding: 16px 24px; border-radius: 10px; border: 1px solid var(--line); flex: 1; min-width: 200px; display: flex; align-items: center; gap: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.02);">
+                    <div style="width: 48px; height: 48px; background: #fff0f0; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i data-lucide="alert-triangle" style="color: #E53935; width: 24px; height: 24px;"></i>
+                    </div>
+                    <div>
+                        <div style="font-size: 24px; font-weight: 700; color: #0B2D6B;" id="totalAreas">16</div>
+                        <div style="font-size: 13px; color: #5b6480;">Affected Areas</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-bar">
+                <input type="text" id="mapSearch" placeholder="Search locations by name or city...">
+                <div class="filter-tabs" role="group" aria-label="Location category filter">
+                    <button type="button" class="filter-tab active" data-category="all">All Locations</button>
+                    <button type="button" class="filter-tab" data-category="center">Donation Centers</button>
+                    <button type="button" class="filter-tab" data-category="area">Affected Areas</button>
+                </div>
+            </div>
+
+            <div class="map-wrap" style="isolation: isolate; z-index: 1;">
+                <div id="donationMap" class="donation-map" role="region" aria-label="Interactive map of donation centers and affected areas"></div>
+                <div id="mapStatus" class="map-status" role="status" aria-live="polite">Loading map…</div>
+                <div class="map-legend" aria-label="Map legend">
+                    <span class="legend-item"><span class="legend-dot legend-blue"></span> Donation Center</span>
+                    <span class="legend-item"><span class="legend-dot" style="background:#E53935;"></span> Affected Area</span>
+                </div>
+            </div>
+
+            <p class="map-note">
+                Map tiles &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors. An internet connection is required.
+            </p>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="foot-grid">
+            <div>
+                <div class="logo">
+                    <img src="../assets/images/logo.jpg" alt="DSWD Logo" class="logo-mark">
+                    <span>DSWD</span>
+                </div>
+                <p>Department of Social Welfare and Development</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="about-us.html">About Us</a></li>
+                    <li><a href="donation-center.html">Donation Centers</a></li>
+                    <li><a href="donation-needs.html">Donation Needs</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact Us</h4>
+                <ul>
+                    <li style="display:flex; align-items:center; gap:8px;"><i data-lucide="phone" style="width:16px;height:16px;"></i> (02) 8921-6141</li>
+                    <li style="display:flex; align-items:center; gap:8px;"><i data-lucide="mail" style="width:16px;height:16px;"></i> feedback@dswd.gov.ph</li>
+                    <li style="display:flex; align-items:center; gap:8px;"><i data-lucide="map-pin" style="width:16px;height:16px;"></i> IBP Road, Constitution Hills, Quezon City</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Follow Us</h4>
+                <div class="socials">
+                    <a href="#" aria-label="Facebook" aria-disabled="true">f</a>
+                    <a href="#" aria-label="YouTube" aria-disabled="true">▶</a>
+                    <a href="#" aria-label="X" aria-disabled="true">X</a>
+                </div>
+            </div>
+        </div>
+        <p class="copyright">&copy; UNIT V | DSWD DONATION DRIVE.</p>
+    </div>
+</footer>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>if (window.lucide) lucide.createIcons();</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/map.js"></script>
+
+</body>
+</html>

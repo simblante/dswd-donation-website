@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate | DSWD</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="icon" href="../assets/images/logo.jpg">
+</head>
+<body>
+
+<!-- HEADER -->
+<header style="position: sticky; top: 0; z-index: 9999;">
+    <div class="container nav">
+        
+        <!-- KALIWA: Logo at Burger -->
+        <div class="nav-left">
+            <a href="../index.html" class="logo">
+                <img src="../assets/images/logo.jpg" alt="DSWD Logo" class="logo-mark">
+                <span>DSWD DONATION</span>
+            </a>
+            
+            <button id="navToggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+
+        <!-- KANAN: Navigation -->
+        <nav class="nav-menu">
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About Us</a></li>
+                <li><a href="donation-center.html">Donation Centers</a></li>
+                <li><a href="donation-map.html">Map</a></li>
+                <li><a href="donation-needs.html">Donation Needs</a></li>
+                <li><a href="donation-guidelines.html">Guidelines</a></li>
+                <li><a href="donate.html" class="active">Donate</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+            </ul>
+        </nav>
+
+    </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<main>
+
+    <!-- HERO BANNER -->
+    <section class="page-hero">
+        <img src="../assets/images/donate-banner.png" alt="" class="page-hero-img" onerror="this.style.display='none'">
+        <div class="container page-hero-text">
+            <h1>Donate</h1>
+            <p>Your generosity helps rebuild lives.</p>
+        </div>
+    </section>
+
+    <!-- FORM -->
+    <section class="dn-main">
+        <div class="container">
+            <div class="dn-card">
+
+                <!-- FORM VIEW -->
+                <div id="formView">
+                    <h2>Donation Information Form</h2>
+                    <p class="dn-sub">Please fill out the form below.</p>
+
+                    <form id="donationForm" novalidate>
+                        <div class="dn-grid">
+
+                            <!-- LEFT COLUMN -->
+                            <div class="dn-col">
+
+                                <div class="form-field">
+                                    <label for="fullName">Full Name <span class="req">*</span></label>
+                                    <input type="text" id="fullName" name="fullName" placeholder="Juan Dela Cruz" autocomplete="name" maxlength="80">
+                                    <div class="form-error"><i data-lucide="circle-alert"></i><span></span></div>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="email">Email Address <span class="req">*</span></label>
+                                    <input type="email" id="email" name="email" placeholder="juan@email.com" autocomplete="email" maxlength="100">
+                                    <div class="form-error"><i data-lucide="circle-alert"></i><span></span></div>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="contact">Contact Number <span class="req">*</span></label>
+                                    <input type="tel" id="contact" name="contact" placeholder="09XX XXX XXXX" autocomplete="tel" inputmode="tel" maxlength="16">
+                                    <div class="form-error"><i data-lucide="circle-alert"></i><span></span></div>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="donationType">Donation Type <span class="req">*</span></label>
+                                    <select id="donationType" name="donationType" required>
+                                        <option value="" selected disabled>Select Type</option>
+                                        <option>Food and Beverages</option>
+                                        <option>Clothing</option>
+                                        <option>Hygiene Kits</option>
+                                        <option>Medical Supplies</option>
+                                        <option>Household Essentials</option>
+                                    </select>
+                                    <div class="form-error"><i data-lucide="circle-alert"></i><span></span></div>
+                                </div>
+
+                            </div>
+
+                            <!-- RIGHT COLUMN -->
+                            <div class="dn-col">
+
+                                <div class="form-field">
+                                    <label for="center">Preferred Donation Center <span class="req">*</span></label>
+                                    <select id="center" name="center" required>
+                                        <option value="" selected disabled>Select Center</option>
+                                        <option value="Region I - Ilocos Region - San Fernando City, La Union">Region I – Ilocos Region - San Fernando City, La Union</option>
+                                        <option value="Region II - Cagayan Valley - Tuguegarao City, Cagayan">Region II – Cagayan Valley - Tuguegarao City, Cagayan</option>
+                                        <option value="Region III - Central Luzon - San Fernando City, Pampanga">Region III – Central Luzon - San Fernando City, Pampanga</option>
+                                        <option value="Region IV-A - CALABARZON - Muntinlupa City">Region IV-A – CALABARZON - Muntinlupa City</option>
+                                        <option value="Region IV-B - MIMAROPA - Manila">Region IV-B – MIMAROPA - Manila</option>
+                                        <option value="Region V - Bicol Region - Legazpi City, Albay">Region V – Bicol Region - Legazpi City, Albay</option>
+                                        <option value="Region VI - Western Visayas - Iloilo City">Region VI – Western Visayas - Iloilo City</option>
+                                        <option value="Region VII - Central Visayas - Cebu City">Region VII – Central Visayas - Cebu City</option>
+                                        <option value="Region VIII - Eastern Visayas - Palo, Leyte">Region VIII – Eastern Visayas - Palo, Leyte</option>
+                                        <option value="Region IX - Zamboanga Peninsula - Zamboanga City">Region IX – Zamboanga Peninsula - Zamboanga City</option>
+                                        <option value="Region X - Northern Mindanao - Cagayan de Oro City">Region X – Northern Mindanao - Cagayan de Oro City</option>
+                                        <option value="Region XI - Davao Region - Davao City">Region XI – Davao Region - Davao City</option>
+                                        <option value="Region XII - SOCCSKSARGEN - Koronadal City">Region XII – SOCCSKSARGEN - Koronadal City</option>
+                                        <option value="Region CAR - Cordillera Administrative Region - Baguio City">Region CAR – Cordillera Administrative Region - Baguio City</option>
+                                        <option value="Region CARAGA - Caraga Region - Butuan City">Region CARAGA – Caraga Region - Butuan City</option>
+                                        <option value="Region NCR - National Capital Region - Metro Manila">Region NCR – National Capital Region - Metro Manila</option>
+                                        <option value="Region NIR - Negros Island Region - Dumaguete City, Negros Oriental">Region NIR – Negros Island Region - Dumaguete City, Negros Oriental</option>
+                                    </select>
+                                    <div class="form-error"><i data-lucide="circle-alert"></i><span></span></div>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="message">Message</label>
+                                    <textarea id="message" name="message" maxlength="300" placeholder="Tell us more about your donation..."></textarea>
+                                    <div class="form-meta" id="msgMeta"><span id="msgCount">0</span>/300</div>
+                                </div>
+
+                                <button type="submit" class="form-submit" id="submitBtn">
+                                    <span id="submitLabel">Submit Donation Information</span>
+                                </button>
+
+                            </div>
+
+                        </div>
+                    </form>
+
+                    <p class="dn-secure">
+                        <i data-lucide="lock"></i>
+                        Your information is safe with us.
+                    </p>
+                </div>
+
+                <!-- SUCCESS VIEW -->
+                <div class="dn-success" id="successView" role="status" aria-live="polite" style="display:none;">
+                    <div class="dn-success-icon"><i data-lucide="check"></i></div>
+                    <h2>Thank you for your generosity!</h2>
+                    <p>We received your donation information and will contact you shortly to arrange the next steps.</p>
+
+                    <div class="dn-summary" id="summary"></div>
+
+                    <button type="button" class="dn-again" id="againBtn">
+                        <i data-lucide="heart-handshake"></i> Make another donation
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <div class="foot-grid">
+            <div>
+                <div class="logo">
+                    <img src="../assets/images/logo.jpg" alt="DSWD Logo" class="logo-mark">
+                    <span>DSWD</span>
+                </div>
+                <p>Department of Social Welfare and Development</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="about-us.html">About Us</a></li>
+                    <li><a href="donation-center.html">Donation Centers</a></li>
+                    <li><a href="donation-needs.html">Donation Needs</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact Us</h4>
+                <ul>
+                    <li style="display:flex; align-items:center; gap:8px;"><i data-lucide="phone" style="width:16px;height:16px;"></i> (02) 8921-6141</li>
+                    <li style="display:flex; align-items:center; gap:8px;"><i data-lucide="mail" style="width:16px;height:16px;"></i> feedback@dswd.gov.ph</li>
+                    <li style="display:flex; align-items:center; gap:8px;"><i data-lucide="map-pin" style="width:16px;height:16px;"></i> IBP Road, Constitution Hills, Quezon City</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Follow Us</h4>
+                <div class="socials">
+                    <a href="#" aria-label="Facebook" aria-disabled="true">f</a>
+                    <a href="#" aria-label="YouTube" aria-disabled="true">▶</a>
+                    <a href="#" aria-label="X" aria-disabled="true">X</a>
+                </div>
+            </div>
+        </div>
+        <p class="copyright">&copy; UNIT V | DSWD DONATION DRIVE.</p>
+    </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/forms.js"></script>
+<script>
+    // I-render ang Lucide icons pagkatapos ma-load ang page
+    document.addEventListener('DOMContentLoaded', function() {
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    });
+
+    // Auto-select Center Dropdown mula sa URL (para sa Donation Needs)
+    document.addEventListener('DOMContentLoaded', function() {
+        var urlParams = new URLSearchParams(window.location.search);
+        var centerParam = urlParams.get('center');
+        
+        if (centerParam) {
+            var selectElement = document.getElementById('center');
+            if (selectElement) {
+                for (var i = 0; i < selectElement.options.length; i++) {
+                    if (selectElement.options[i].value === centerParam) {
+                        selectElement.selectedIndex = i;
+                        break;
+                    }
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donation Centers | DSWD</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <link rel="icon" href="../assets/images/logo.jpg">
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="container nav">
+        
+        <!-- KALIWA: Logo at Burger -->
+        <div class="nav-left">
+            <a href="../index.html" class="logo">
+                <img src="../assets/images/logo.jpg" alt="DSWD Logo" class="logo-mark">
+                <span>DSWD DONATION</span>
+            </a>
+            
+            <button id="navToggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+
+        <!-- KANAN: Navigation -->
+        <nav class="nav-menu">
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About Us</a></li>
+                <li><a href="donation-center.html" class="active">Donation Centers</a></li>
+                <li><a href="donation-map.html">Map</a></li>
+                <li><a href="donation-needs.html">Donation Needs</a></li>
+                <li><a href="donation-guidelines.html">Guidelines</a></li>
+                <li><a href="donate.html">Donate</a></li>
+                <li><a href="contact-us.html">Contact</a></li>
+            </ul>
+        </nav>
+
+    </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<main>
+    <!-- HERO BANNER -->
+    <section class="page-hero">
+        <img src="../assets/images/dswd nanner center.jpg" alt="" class="page-hero-img" onerror="this.style.display='none'">
+        <div class="container page-hero-text">
+            <h1>Donation Centers</h1>
+            <p>Find a DSWD donation center near you.</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="filter-bar">
+            <input type="text" id="centerSearch" placeholder="Search donation centers, cities, or items...">
+            <select id="regionFilter">
+                <option value="all">All Regions (17)</option>
+                <option value="Region I">Region I – Ilocos Region</option>
+                <option value="Region II">Region II – Cagayan Valley</option>
+                <option value="Region III">Region III – Central Luzon</option>
+                <option value="Region IV-A">Region IV-A – CALABARZON</option>
+                <option value="Region IV-B">Region IV-B – MIMAROPA</option>
+                <option value="Region V">Region V – Bicol Region</option>
+                <option value="Region VI">Region VI – Western Visayas</option>
+                <option value="Region VII">Region VII – Central Visayas</option>
+                <option value="Region VIII">Region VIII – Eastern Visayas</option>
+                <option value="Region IX">Region IX – Zamboanga Peninsula</option>
+                <option value="Region X">Region X – Northern Mindanao</option>
+                <option value="Region XI">Region XI – Davao Region</option>
+                <option value="Region XII">Region XII – SOCCSKSARGEN</option>
+                <option value="CAR">CAR – Cordillera Administrative Region</option>
+                <option value="CARAGA">CARAGA – Caraga Region</option>
+                <option value="NCR">NCR – National Capital Region</option>
+                <option value="NIR">NIR – Negros Island Region</option>
+            </select>
+        </div>
+
+        <div class="centers-grid">
+            <!-- REGION I -->
+            <article class="center-card" data-region="Region I">
+                <div class="card-img-wrap"><img src="../assets/images/DSWD PH REGION/iloilo 1.jpg" alt="DSWD Ilocos Field Office" onerror="this.style.display='none'"></div>
+                <div class="card-body">
+                    <h2>DSWD Ilocos Field Office</h2>
+                    <p class="card-region">Region I – Ilocos Region</p>
+                    <p class="card-meta" style="display:flex; align-items:center; gap:6px;"><i data-lucide="map-pin" style="width:16px;height:16px;"></i> San Fernando City, La Union</p>
+                    <div class="card-hours-row"><span style="display:flex; align-items:center; gap:6px;"><i data-lucide="clock" style="width:16px;height:16px;"></i> 8AM - 5PM</span><span class="status-badge status-open">Open</span></div>
+                    <hr class="card-divider">
+                    <p class="card-items"><strong>Accepted:</strong> Food, Water, Clothes</p>
+                    <div class="card-btn-wrap">
+                        <button type="button" class="btn btn-primary btn-block map-trigger" 
+                            data-center-id="dswd-ilocos" 
+                            data-title="DSWD Ilocos Field Office" 
+                            data-location="San Fernando City, La Union (Region I)" 
+                            data-status="Open (8AM - 5PM)" 
+                            data-items="Food, Water, Clothes" 
+                            data-coords="16.6159° N, 120.3209° E" 
+                            data-lat="16.6159" data-lng="120.3209" 
+                            data-image="../assets/images/DSWD PH REGION/iloilo 1.jpg"
+                            data-desc="The regional office for Ilocos Region, serving as the main hub for social welfare programs and disaster relief operations in Northern Luzon.">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- REGION II -->
+            <article class="center-card" data-region="Region II">
+                <div class="card-img-wrap"><img src="../assets/images/DSWD PH REGION/Cagayan Office 2.jpg" alt="DSWD Cagayan Office" onerror="this.style.display='none'"></div>
+                <div class="card-body">
+                    <h2>DSWD Cagayan Office</h2>
+                    <p class="card-region">Region II – Cagayan Valley</p>
+                    <p class="card-meta" style="display:flex; align-items:center; gap:6px;"><i data-lucide="map-pin" style="width:16px;height:16px;"></i> Tuguegarao City, Cagayan</p>
+                    <div class="card-hours-row"><span style="display:flex; align-items:center; gap:6px;"><i data-lucide="clock" style="width:16px;height:16px;"></i> 8AM - 5PM</span><span class="status-badge status-open">Open</span></div>
+                    <hr class="card-divider">
+                    <p class="card-items"><strong>Accepted:</strong> Food, Hygiene Kits, Blankets</p>
+                    <div class="card-btn-wrap">
+                        <button type="button" class="btn btn-primary btn-block map-trigger" 
+                            data-center-id="dswd-cagayan" 
+                            data-title="DSWD Cagayan Office" 
+                            data-location="Tuguegarao City, Cagayan (Region II)" 
+                            data-status="Open (8AM - 5PM)" 
+                            data-items="Food, Hygiene Kits, Blankets" 
+                            data-coords="17.6132° N, 121.7270° E" 
+                            data-lat="17.6132" data-lng="121.7270" 
+                            data-image="../assets/images/DSWD PH REGION/Cagayan Office 2.jpg"
+                            data-desc="Serving the Cagayan Valley region, facilitating relief operations and community development programs for vulnerable sectors.">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- REGION IX -->
+            <article class="center-card" data-region="Region IX">
+                <div class="card-img-wrap">
+                    <img src="../assets/images/DSWD PH REGION/10.jpg" alt="DSWD Field Office IX Zamboanga Peninsula" onerror="this.style.display='none'">
+                </div>
+                <div class="card-body">
+                    <h2>DSWD Field Office IX</h2>
+                    <p class="card-region">Region IX – Zamboanga Peninsula</p>
+                    <p class="card-meta" style="display:flex; align-items:center; gap:6px;">
+                        <i data-lucide="map-pin" style="width:16px;height:16px;"></i> Zamboanga City, Zamboanga del Sur
+                    </p>
+                    <div class="card-hours-row">
+                        <span style="display:flex; align-items:center; gap:6px;"><i data-lucide="clock" style="width:16px;height:16px;"></i> 8AM - 5PM</span>
+                        <span class="status-badge status-open">Open</span>
+                    </div>
+                    <hr class="card-divider">
+                    <p class="card-items"><strong>Accepted:</strong> Rice, Canned Goods, Bottled Water, Clothes, Blankets</p>
+                    <div class="card-btn-wrap">
+                        <button type="button" class="btn btn-primary btn-block map-trigger"
+                            data-center-id="dswd-zamboanga"
+                            data-title="DSWD Field Office IX"
+                            data-location="General Vicente Alvarez Street, Zone IV, Zamboanga City, Zamboanga del Sur"
+                            data-status="Monday - Friday (8AM - 5PM)"
+                            data-items="Rice, Canned Goods, Bottled Water, Clothes, Blankets"
+                            data-coords="6.9214° N, 122.0790° E"
+                            data-lat="6.9214" data-lng="122.0790"
+                            data-image="../assets/images/DSWD PH REGION/10.jpg"
+                            data-desc="DSWD Field Office IX serves the Zamboanga Peninsula. It provides social welfare programs, disaster response, emergency assistance, relief operations, and recovery support to vulnerable communities throughout the region.">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- REGION IV-A -->
+            <article class="center-card" data-region="Region IV-A">
+                <div class="card-img-wrap"><img src="../assets/images/DSWD PH REGION/calabarzon 4.jpg" alt="DSWD Calabarzon Office" onerror="this.style.display='none'"></div>
+                <div class="card-body">
+                    <h2>DSWD Calabarzon Office</h2>
+                    <p class="card-region">Region IV-A – CALABARZON</p>
+                    <p class="card-meta" style="display:flex; align-items:center; gap:6px;"><i data-lucide="map-pin" style="width:16px;height:16px;"></i> Muntinlupa City</p>
+                    <div class="card-hours-row"><span style="display:flex; align-items:center; gap:6px;"><i data-lucide="clock" style="width:16px;height:16px;"></i> 8AM - 5PM</span><span class="status-badge status-open">Open</span></div>
+                    <hr class="card-divider">
+                    <p class="card-items"><strong>Accepted:</strong> Food, Clothes, Hygiene Kits</p>
+                    <div class="card-btn-wrap">
+                        <button type="button" class="btn btn-primary btn-block map-trigger" 
+                            data-center-id="dswd-calabarzon" 
+                            data-title="DSWD Calabarzon Office" 
+                            data-location="Muntinlupa City (Region IV-A)" 
+                            data-status="Open (8AM - 5PM)" 
+                            data-items="Food, Clothes, Hygiene Kits" 
+                            data-coords="14.4081° N, 121.0415° E" 
+                            data-lat="14.4081" data-lng="121.0415" 
+                            data-image="../assets/images/DSWD PH REGION/calabarzon 4.jpg"
+                            data-desc="Serving the CALABARZON area, this center focuses on rapid disaster response and social protection programs.">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- REGION IV-B -->
+            <article class="center-card" data-region="Region IV-B">
+                <div class="card-img-wrap"><img src="../assets/images/DSWD PH REGION/5.jpg" alt="MIMAROPA Office" onerror="this.style.display='none'"></div>
+                <div class="card-body">
+                    <h2>DSWD Bicol Office</h2>
+                    <p class="card-region">Region IV-B – MIMAROPA Manila</p>
+                    <p class="card-meta" style="display:flex; align-items:center; gap:6px;"><i data-lucide="map-pin" style="width:16px;height:16px;"></i> Legazpi City, Albay</p>
+                    <div class="card-hours-row"><span style="display:flex; align-items:center; gap:6px;"><i data-lucide="clock" style="width:16px;height:16px;"></i> 8AM - 5PM</span><span class="status-badge status-open">Open</span></div>
+                    <hr class="card-divider">
+                    <p class="card-items"><strong>Accepted:</strong> Food, Water, Household Essentials</p>
+                    <div class="card-btn-wrap">
+                        <button type="button" class="btn btn-primary btn-block map-trigger" 
+                            data-center-id="dswd-bicol" 
+                            data-title="DSWD Bicol Office" 
+                            data-location="Legazpi City, Albay (Region V)" 
+                            data-status="Open (8AM - 5PM)" 
+                            data-items="Food, Water, Household Essentials" 
+                            data-coords="13.1391° N, 123.7438° E" 
+                            data-lat="13.1391" data-lng="123.7438" 
+                            data-image="../assets/images/DSWD PH REGION/5.jpg"
+                            data-desc="A frontline office for typhoon-prone Bicol, coordinating relief efforts and distributing essential goods to affected families.">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- REGION VII -->
+            <article class="center-card" data-region="Region VII">
+                <div class="card-img-wrap"><img src="../assets/images/DSWD PH REGION/CEBU CITY 9.1.jpg" alt="DSWD Cebu Office" onerror="this.style.display='none'"></div>
+                <div class="card-body">
+                    <h2>DSWD Cebu Office</h2>
+                    <p class="card-region">Region VII – Central Visayas</p>
+                    <p class="card-meta" style="display:flex; align-items:center; gap:6px;"><i data-lucide="map-pin" style="width:16px;height:16px;"></i> Cebu City</p>
+                    <div class="card-hours-row"><span style="display:flex; align-items:center; gap:6px;"><i data-lucide="clock" style="width:16px;height:16px;"></i> 8AM - 5PM</span><span class="status-badge status-open">Open</span></div>
+                    <hr class="card-divider">
+                    <p class="card-items"><strong>Accepted:</strong> Food, Clothes, Hygiene Kits</p>
+                    <div class="card-btn-wrap">
+                        <button type="button" class="btn btn-primary btn-block map-trigger" 
+                            data-center-id="dswd-cebu" 
+                            data-title="DSWD Cebu Office" 
+                            data-location="Cebu City (Region VII)" 
+                            data-status="Open (8AM - 5PM)" 
+                            data-items="Food, Clothes, Hygiene Kits" 
+                            data-coords="10.3157° N, 123.8854° E" 
+                            data-lat="10.3157" data-lng="123.8854" 
+                            data-image="../assets/images/DSWD PH REGION/CEBU CITY 9.1.jpg"
+                            data-desc="The main hub for Central Visayas, providing emergency shelter and relief assistance to communities in need.">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- REGION X -->
+            <article class="center-card" data-region="Region X">
+                <div class="card-img-wrap"><img src="../assets/images/DSWD PH REGION/11.jpg" alt="DSWD Northern Mindanao Office" onerror="this.style.display='none'"></div>
+                <div class="card-body">
+                    <h2>DSWD Northern Mindanao Office</h2>
+                    <p class="card-region">Region X – Northern Mindanao</p>
+                    <p class="card-meta" style="display:flex; align-items:center; gap:6px;"><i data-lucide="map-pin" style="width:16px;height:16px;"></i> Cagayan de Oro City</p>
+                    <div class="card-hours-row"><span style="display:flex; align-items:center; gap:6px;"><i data-lucide="clock" style="width:16px;height:16px;"></i> 8AM - 5PM</span><span class="status-badge status-open">Open</span></div>
+                    <hr class="card-divider">
+                    <p class="card-items"><strong>Accepted:</strong> Food, Clothes, Hygiene Kits</p>
+                    <div class="card-btn-wrap">
+                        <button type="button" class="btn btn-primary btn-block map-trigger" 
+                            data-center-id="dswd-northern-mindanao" 
+                            data-title="DSWD Northern Mindanao Office" 
+                            data-location="Cagayan de Oro City (Region X)" 
+                            data-status="Open (8AM - 5PM)" 
+                            data-items="Food, Clothes, Hygiene Kits" 
+                            data-coords="8.4542° N, 124.6319° E" 
+                            data-lat="8.4542" data-lng="124.6319" 
+                            data-image="../assets/images/DSWD PH REGION/11.jpg"
+                            data-desc="Serving the Northern Mindanao region, ensuring the delivery of social services and disaster relief.">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- NCR -->
+            <article class="center-card" data-region="NCR">
+                <div class="card-img-wrap"><img src="../assets/images/DSWD PH REGION/16.jpg" alt="DSWD NCR Office" onerror="this.style.display='none'"></div>
+                <div class="card-body">
+                    <h2>DSWD NCR Office</h2>
+                    <p class="card-region">NCR – National Capital Region</p>
+                    <p class="card-meta" style="display:flex; align-items:center; gap:6px;"><i data-lucide="map-pin" style="width:16px;height:16px;"></i> Metro Manila</p>
+                    <div class="card-hours-row"><span style="display:flex; align-items:center; gap:6px;"><i data-lucide="clock" style="width:16px;height:16px;"></i> 8AM - 6PM</span><span class="status-badge status-open">Open</span></div>
+                    <hr class="card-divider">
+                    <p class="card-items"><strong>Accepted:</strong> Food, Water, Clothes, Hygiene Kits</p>
+                    <div class="card-btn-wrap">
+                        <button type="button" class="btn btn-primary btn-block map-trigger" 
+                            data-center-id="dswd-ncr" 
+                            data-title="DSWD NCR Office" 
+                            data-location="Metro Manila (NCR)" 
+                            data-status="Open (8AM - 6PM)" 
+                            data-items="Food, Water, Clothes, Hygiene Kits" 
+                            data-coords="14.5995° N, 120.9842° E" 
+                            data-lat="14.5995" data-lng="120.9842" 
+                            data-image="../assets/images/DSWD PH REGION/16.jpg"
+                            data-desc="The National Capital Region office, highly active in urban poor assistance and disaster response within Metro Manila.">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+            </article>
+            
+            <!-- REGION VI -->
+            <article class="center-card" data-region="Region VI">
+                <div class="card-img-wrap"><img src="../assets/images/DSWD PH REGION/7.jpg" alt="DSWD Iloilo Office" onerror="this.style.display='none'"></div>
+                <div class="card-body">
+                    <h2>DSWD Iloilo Office</h2>
+                    <p class="card-region">Region VI – Western Visayas</p>
+                    <p class="card-meta" style="display:flex; align-items:center; gap:6px;"><i data-lucide="map-pin" style="width:16px;height:16px;"></i> Iloilo City</p>
+                    <div class="card-hours-row"><span style="display:flex; align-items:center; gap:6px;"><i data-lucide="clock" style="width:16px;height:16px;"></i> 8AM - 5PM</span><span class="status-badge status-open">Open</span></div>
+                    <hr class="card-divider">
+                    <p class="card-items"><strong>Accepted:</strong> Food, Clothes, Hygiene Kits</p>
+                    <div class="card-btn-wrap">
+                        <button type="button" class="btn btn-primary btn-block map-trigger" 
+                            data-center-id="dswd-iloilo" 
+                            data-title="DSWD Iloilo Office" 
+                            data-location="Iloilo City (Region VI)" 
+                            data-status="Open (8AM - 5PM)" 
+                            data-items="Food, Clothes, Hygiene Kits" 
+                            data-coords="10.7202° N, 122.5621° E" 
+                            data-lat="10.7202" data-lng="122.5621" 
+                            data-image="../assets/images/DSWD PH REGION/7.jpg"
+                            data-desc="Serving Western Visayas, this center coordinates relief goods and social welfare programs for the region.">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+            </article>
+            
+            <!-- REGION VIII -->
+            <article class="center-card" data-region="Region VIII">
+                <div class="card-img-wrap"><img src="../assets/images/DSWD PH REGION/8.jpg" alt="DSWD Palo Field Office" onerror="this.style.display='none'"></div>
+                <div class="card-body">
+                    <h2>DSWD Palo Field Office</h2>
+                    <p class="card-region">Region VIII – Eastern Visayas</p>
+                    <p class="card-meta" style="display:flex; align-items:center; gap:6px;"><i data-lucide="map-pin" style="width:16px;height:16px;"></i> Palo, Leyte</p>
+                    <div class="card-hours-row"><span style="display:flex; align-items:center; gap:6px;"><i data-lucide="clock" style="width:16px;height:16px;"></i> 8AM - 5PM</span><span class="status-badge status-open">Open</span></div>
+                    <hr class="card-divider">
+                    <p class="card-items"><strong>Accepted:</strong> Food, Water, Blankets</p>
+                    <div class="card-btn-wrap">
+                        <button type="button" class="btn btn-primary btn-block map-trigger" 
+                            data-center-id="dswd-palo" 
+                            data-title="DSWD Palo Field Office" 
+                            data-location="Palo, Leyte (Region VIII)" 
+                            data-status="Open (8AM - 5PM)" 
+                            data-items="Food, Water, Blankets" 
+                            data-coords="11.1586° N, 124.9906° E" 
+                            data-lat="11.1586" data-lng="124.9906" 
+                            data-image="../assets/images/DSWD PH REGION/8.jpg"
+                            data-desc="A critical hub for Eastern Visayas, highly experienced in disaster response and recovery operations.">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- REGION V -->
+            <article class="center-card" data-region="Region V">
+                <div class="card-img-wrap">
+                    <img src="../assets/images/DSWD PH REGION/6.jpg" alt="DSWD Field Office V - Bicol Region" onerror="this.style.display='none'">
+                </div>
+                <div class="card-body">
+                    <h2>DSWD Field Office V - Bicol Region</h2>
+                    <p class="card-region">Region V – Bicol Region</p>
+                    <p class="card-meta" style="display:flex; align-items:center; gap:6px;">
+                        <i data-lucide="map-pin" style="width:16px;height:16px;"></i> Legazpi City, Albay
+                    </p>
+                    <div class="card-hours-row">
+                        <span style="display:flex; align-items:center; gap:6px;"><i data-lucide="clock" style="width:16px;height:16px;"></i> Monday - Friday, 8AM - 5PM</span>
+                        <span class="status-badge status-open">Open</span>
+                    </div>
+                    <hr class="card-divider">
+                    <p class="card-items"><strong>Donations:</strong> Contact DSWD to confirm accepted items</p>
+                    <div class="card-btn-wrap">
+                        <button type="button" class="btn btn-primary btn-block map-trigger"
+                            data-center-id="dswd-legazpi"
+                            data-title="DSWD Field Office V - Bicol Region"
+                            data-location="PBN, Magnolia Street, Buraguis, Legazpi City, Albay"
+                            data-status="Monday - Friday (8AM - 5PM)"
+                            data-items="Contact DSWD to confirm accepted donations"
+                            data-coords="13.1391° N, 123.7438° E"
+                            data-lat="13.1391" data-lng="123.7438"
+                            data-image="../assets/images/DSWD PH REGION/6.jpg"
+                            data-desc="The regional office of the Department of Social Welfare and Development serving the Bicol Region. It coordinates social welfare programs, disaster response, relief assistance, and recovery operations throughout Region V.">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- REGION III -->
+            <article class="center-card" data-region="Region III">
+                <div class="card-img-wrap">
+                    <img src="../assets/images/DSWD PH REGION/0.jpg" alt="DSWD Field Office III Central Luzon" onerror="this.style.display='none'">
+                </div>
+                <div class="card-body">
+                    <h2>DSWD Field Office III</h2>
+                    <p class="card-region">Region III – Central Luzon</p>
+                    <p class="card-meta" style="display:flex; align-items:center; gap:6px;">
+                        <i data-lucide="map-pin" style="width:16px;height:16px;"></i> San Fernando City, Pampanga
+                    </p>
+                    <div class="card-hours-row">
+                        <span style="display:flex; align-items:center; gap:6px;"><i data-lucide="clock" style="width:16px;height:16px;"></i> 7AM - 6PM (Mon - Thu)</span>
+                        <span class="status-badge status-open">Open</span>
+                    </div>
+                    <hr class="card-divider">
+                    <p class="card-items"><strong>Accepted:</strong> Food, Bottled Water, Clothes, Blankets</p>
+                    <div class="card-btn-wrap">
+                        <button type="button" class="btn btn-primary btn-block map-trigger"
+                            data-center-id="dswd-pampanga"
+                            data-title="DSWD Field Office III"
+                            data-location="Diosdado Macapagal Government Center, Maimpis, San Fernando City, Pampanga"
+                            data-status="Monday - Thursday (7AM - 6PM)"
+                            data-items="Food, Bottled Water, Clothes, Blankets"
+                            data-coords="15.0637691° N, 120.656544° E"
+                            data-lat="15.0637691" data-lng="120.656544"
+                            data-image="../assets/images/DSWD PH REGION/0.jpg"
+                            data-desc="The DSWD regional office serving Central Luzon. It provides social welfare services, disaster response, emergency assistance, and relief coordination for communities across Region III.">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- REGION XI -->
+            <article class="center-card" data-region="Region XI">
+                <div class="card-img-wrap">
+                    <img src="../assets/images/DSWD PH REGION/12.jpg" alt="DSWD Field Office XI Davao Region" onerror="this.style.display='none'">
+                </div>
+                <div class="card-body">
+                    <h2>DSWD Field Office XI</h2>
+                    <p class="card-region">Region XI – Davao Region</p>
+                    <p class="card-meta" style="display:flex; align-items:center; gap:6px;">
+                        <i data-lucide="map-pin" style="width:16px;height:16px;"></i> Davao City, Davao del Sur
+                    </p>
+                    <div class="card-hours-row">
+                        <span style="display:flex; align-items:center; gap:6px;"><i data-lucide="clock" style="width:16px;height:16px;"></i> 8AM - 5PM</span>
+                        <span class="status-badge status-open">Open</span>
+                    </div>
+                    <hr class="card-divider">
+                    <p class="card-items"><strong>Accepted:</strong> Rice, Canned Goods, Bottled Water, Clothes, Blankets</p>
+                    <div class="card-btn-wrap">
+                        <button type="button" class="btn btn-primary btn-block map-trigger"
+                            data-center-id="dswd-davao"
+                            data-title="DSWD Field Office XI"
+                            data-location="Ramon Magsaysay Avenue corner D. Suazo Street, Davao City, Davao del Sur"
+                            data-status="Monday - Friday (8AM - 5PM)"
+                            data-items="Rice, Canned Goods, Bottled Water, Clothes, Blankets"
+                            data-coords="7.0731° N, 125.6128° E"
+                            data-lat="7.0731" data-lng="125.6128"
+                            data-image="../assets/images/DSWD PH REGION/12.jpg"
+                            data-desc="DSWD Field Office XI serves the Davao Region. It provides social welfare programs, disaster response, emergency relief assistance, and recovery support to individuals and communities across Davao del Norte, Davao del Sur, Davao de Oro, Davao Oriental, and Davao Occidental.">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- REGION XII -->
+            <article class="center-card" data-region="Region XII">
+                <div class="card-img-wrap">
+                    <img src="../assets/images/DSWD PH REGION/15.jpg" alt="DSWD Field Office XII SOCCSKSARGEN" onerror="this.style.display='none'">
+                </div>
+                <div class="card-body">
+                    <h2>DSWD Field Office XII</h2>
+                    <p class="card-region">Region XII – SOCCSKSARGEN</p>
+                    <p class="card-meta" style="display:flex; align-items:center; gap:6px;">
+                        <i data-lucide="map-pin" style="width:16px;height:16px;"></i> Koronadal City, South Cotabato
+                    </p>
+                    <div class="card-hours-row">
+                        <span style="display:flex; align-items:center; gap:6px;"><i data-lucide="clock" style="width:16px;height:16px;"></i> Monday - Friday, 8AM - 5PM</span>
+                        <span class="status-badge status-open">Open</span>
+                    </div>
+                    <hr class="card-divider">
+                    <p class="card-items"><strong>Accepted:</strong> Rice, Canned Goods, Bottled Water, Clothes, Blankets</p>
+                    <div class="card-btn-wrap">
+                        <button type="button" class="btn btn-primary btn-block map-trigger"
+                            data-center-id="dswd-koronadal"
+                            data-title="DSWD Field Office XII"
+                            data-location="Regional Center, Barangay Carpenter Hill, Koronadal City, South Cotabato"
+                            data-status="Monday - Friday (8AM - 5PM)"
+                            data-items="Rice, Canned Goods, Bottled Water, Clothes, Blankets"
+                            data-coords="6.4520843° N, 124.8758800° E"
+                            data-lat="6.4520843" data-lng="124.8758800"
+                            data-image="../assets/images/DSWD PH REGION/15.jpg"
+                            data-desc="DSWD Field Office XII serves the SOCCSKSARGEN Region. It provides social welfare services, disaster response, emergency relief assistance, and recovery programs for vulnerable individuals and communities across the region.">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- CAR -->
+            <article class="center-card" data-region="CAR">
+                <div class="card-img-wrap">
+                    <img src="../assets/images/DSWD PH REGION/17.jpg" alt="DSWD Field Office CAR Baguio City" onerror="this.style.display='none'">
+                </div>
+                <div class="card-body">
+                    <h2>DSWD Field Office CAR</h2>
+                    <p class="card-region">CAR – Cordillera Administrative Region</p>
+                    <p class="card-meta" style="display:flex; align-items:center; gap:6px;">
+                        <i data-lucide="map-pin" style="width:16px;height:16px;"></i> Baguio City, Benguet
+                    </p>
+                    <div class="card-hours-row">
+                        <span style="display:flex; align-items:center; gap:6px;"><i data-lucide="clock" style="width:16px;height:16px;"></i> 8AM - 5PM</span>
+                        <span class="status-badge status-open">Open</span>
+                    </div>
+                    <hr class="card-divider">
+                    <p class="card-items"><strong>Accepted:</strong> Rice, Canned Goods, Bottled Water, Clothes, Blankets</p>
+                    <div class="card-btn-wrap">
+                        <button type="button" class="btn btn-primary btn-block map-trigger"
+                            data-center-id="dswd-baguio"
+                            data-title="DSWD Field Office CAR"
+                            data-location="#40 North Drive, Baguio City, Benguet"
+                            data-status="Monday - Friday (8AM - 5PM)"
+                            data-items="Rice, Canned Goods, Bottled Water, Clothes, Blankets"
+                            data-coords="16.4150° N, 120.5930° E"
+                            data-lat="16.4150" data-lng="120.5930"
+                            data-image="../assets/images/DSWD PH REGION/17.jpg"
+                            data-desc="DSWD Field Office CAR serves the Cordillera Administrative Region. It provides social welfare services, disaster response, emergency relief assistance, and recovery programs for vulnerable individuals and communities throughout the Cordillera provinces.">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- CARAGA -->
+            <article class="center-card" data-region="CARAGA">
+                <div class="card-img-wrap">
+                    <img src="../assets/images/DSWD PH REGION/19.jpg" alt="DSWD Field Office Caraga" onerror="this.style.display='none'">
+                </div>
+                <div class="card-body">
+                    <h2>DSWD Field Office Caraga</h2>
+                    <p class="card-region">CARAGA – Caraga Region</p>
+                    <p class="card-meta" style="display:flex; align-items:center; gap:6px;">
+                        <i data-lucide="map-pin" style="width:16px;height:16px;"></i> Butuan City, Agusan del Norte
+                    </p>
+                    <div class="card-hours-row">
+                        <span style="display:flex; align-items:center; gap:6px;"><i data-lucide="clock" style="width:16px;height:16px;"></i> Monday - Friday, 8AM - 5PM</span>
+                        <span class="status-badge status-open">Open</span>
+                    </div>
+                    <hr class="card-divider">
+                    <p class="card-items"><strong>Accepted:</strong> Rice, Canned Goods, Bottled Water, Clothes, Blankets</p>
+                    <div class="card-btn-wrap">
+                        <button type="button" class="btn btn-primary btn-block map-trigger"
+                            data-center-id="dswd-caraga"
+                            data-title="DSWD Field Office Caraga"
+                            data-location="R. Palma Street, Barangay Dagohoy, Butuan City, Agusan del Norte"
+                            data-status="Monday - Friday (8AM - 5PM)"
+                            data-items="Rice, Canned Goods, Bottled Water, Clothes, Blankets"
+                            data-coords="8.9475° N, 125.5406° E"
+                            data-lat="8.9475" data-lng="125.5406"
+                            data-image="../assets/images/DSWD PH REGION/19.jpg"
+                            data-desc="DSWD Field Office Caraga serves the Caraga Region. It provides social welfare programs, disaster response, emergency relief assistance, and recovery services for vulnerable individuals and communities across Agusan del Norte, Agusan del Sur, Surigao del Norte, Surigao del Sur, and Dinagat Islands.">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- NIR -->
+            <article class="center-card" data-region="NIR">
+                <div class="card-img-wrap">
+                    <img src="../assets/images/DSWD PH REGION/20.jpg" alt="DSWD Field Office Negros Island Region" onerror="this.style.display='none'">
+                </div>
+                <div class="card-body">
+                    <h2>DSWD Field Office NIR</h2>
+                    <p class="card-region">NIR – Negros Island Region</p>
+                    <p class="card-meta" style="display:flex; align-items:center; gap:6px;">
+                        <i data-lucide="map-pin" style="width:16px;height:16px;"></i> Dumaguete City, Negros Oriental
+                    </p>
+                    <div class="card-hours-row">
+                        <span style="display:flex; align-items:center; gap:6px;"><i data-lucide="clock" style="width:16px;height:16px;"></i> Monday - Friday, 8AM - 5PM</span>
+                        <span class="status-badge status-open">Open</span>
+                    </div>
+                    <hr class="card-divider">
+                    <p class="card-items"><strong>Accepted:</strong> Rice, Canned Goods, Bottled Water, Clothes, Blankets</p>
+                    <div class="card-btn-wrap">
+                        <button type="button" class="btn btn-primary btn-block map-trigger"
+                            data-center-id="dswd-nir"
+                            data-title="DSWD Field Office NIR"
+                            data-location="MAGOR Building, St. Paul corner St. Ignatius Streets, Maria Asuncion Village, Barangay Daro, Dumaguete City, Negros Oriental"
+                            data-status="Monday - Friday (8AM - 5PM)"
+                            data-items="Rice, Canned Goods, Bottled Water, Clothes, Blankets"
+                            data-coords="9.3068° N, 123.3054° E"
+                            data-lat="9.3068" data-lng="123.3054"
+                            data-image="../assets/images/DSWD PH REGION/20.jpg"
+                            data-desc="DSWD Field Office Negros Island Region serves Negros Occidental, Negros Oriental, and Siquijor. It provides social welfare services, disaster response, emergency relief assistance, and recovery programs for vulnerable individuals and communities throughout the region.">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <div class="foot-grid">
+            <div>
+                <div class="logo">
+                    <img src="../assets/images/logo.jpg" alt="DSWD Logo" class="logo-mark">
+                    <span>DSWD</span>
+                </div>
+                <p>Department of Social Welfare and Development</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="about-us.html">About Us</a></li>
+                    <li><a href="donation-center.html">Donation Centers</a></li>
+                    <li><a href="donation-needs.html">Donation Needs</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact Us</h4>
+                <ul>
+                    <li style="display:flex; align-items:center; gap:8px;"><i data-lucide="phone" style="width:16px;height:16px;"></i> (02) 8921-6141</li>
+                    <li style="display:flex; align-items:center; gap:8px;"><i data-lucide="mail" style="width:16px;height:16px;"></i> feedback@dswd.gov.ph</li>
+                    <li style="display:flex; align-items:center; gap:8px;"><i data-lucide="map-pin" style="width:16px;height:16px;"></i> IBP Road, Constitution Hills, Quezon City</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Follow Us</h4>
+                <div class="socials">
+                    <a href="#" aria-label="Facebook" aria-disabled="true">f</a>
+                    <a href="#" aria-label="YouTube" aria-disabled="true">▶</a>
+                    <a href="#" aria-label="X" aria-disabled="true">X</a>
+                </div>
+            </div>
+        </div>
+        <p class="copyright">&copy; UNIT V | DSWD DONATION DRIVE.</p>
+    </div>
+</footer>
+
+<!-- MAP MODAL -->
+<div class="modal-backdrop" id="mapModal">
+    <div class="modal-box">
+        
+        <div class="modal-head">
+            <div>
+                <strong id="modalTitle" class="modal-title">Center Details</strong>
+                <span class="modal-subtitle">DSWD Donation Center</span>
+            </div>
+            <button type="button" class="modal-close" id="closeModal">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        
+        <div class="modal-body">
+            
+            <!-- KALIWA: LARAWAN AT INFO -->
+            <div class="modal-info-col">
+                <div class="modal-img-wrap">
+                    <img id="detailImg" src="" alt="Center Image">
+                </div>
+
+                <div>
+                    <h3 id="detailTitle" class="modal-location-title"></h3>
+                    <p class="modal-location-text">
+                        <i data-lucide="map-pin"></i> <span id="detailLocation"></span>
+                    </p>
+                </div>
+
+                <p id="detailDesc" style="font-size: 14px; color: var(--muted); line-height: 1.6;"></p>
+
+                <div class="modal-status-box">
+                    <i data-lucide="check-circle"></i>
+                    <span>Status: <strong id="detailStatus"></strong></span>
+                </div>
+
+                <div class="modal-items-box">
+                    <h4>Accepted Donations</h4>
+                    <p id="detailItems"></p>
+                </div>
+
+                <div class="modal-coords">
+                    <i data-lucide="crosshair"></i>
+                    <span>Coordinates: <strong id="detailCoords"></strong></span>
+                </div>
+
+                <div style="display: flex; gap: 12px; margin-top: 10px; align-items: center;">
+                    
+                    <a id="detailFacebook" href="mailto:feedback@dswd.gov.ph" title="Send us an Email" style="width: 46px; height: 46px; border-radius: 50%; background: #fff; border: 1px solid #dfe5f1; display: flex; justify-content: center; align-items: center; text-decoration: none; transition: transform 0.2s; flex-shrink: 0; overflow: hidden; padding: 8px;">
+                        <img src="../assets/images/icons8-gmail-50.png" alt="Email" style="width: 100%; height: 100%; object-fit: contain;">
+                    </a>
+
+                    <a id="detailDirections" href="#" target="_blank" style="flex: 1; display: flex; justify-content: center; align-items: center; gap: 8px; background: var(--green); border: none; padding: 12px; border-radius: 8px; color: white; font-weight: 600; text-decoration: none; transition: opacity 0.2s;">
+                        <i data-lucide="navigation" style="width:18px;height:18px;"></i> Get Directions
+                    </a>
+                </div>
+            </div>
+
+            <!-- KANAN: MAPA -->
+            <div class="modal-map-col">
+                <div id="modalMap">
+                    <p style="padding: 20px; text-align: center; color: #5b6480; font-size: 14px;">
+                        Loading map... (Kung hindi ito mag-load, i-check ang internet connection).
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- SCRIPTS -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>if (window.lucide) lucide.createIcons();</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/search.js"></script>
+<script src="../assets/js/filters.js"></script>
+
+</body>
+</html>

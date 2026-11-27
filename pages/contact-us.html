@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | DSWD</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="icon" href="../assets/images/logo.jpg">
+</head>
+<body>
+
+<!-- HEADER -->
+<header style="position: sticky; top: 0; z-index: 9999;">
+    <div class="container nav">
+        
+        <!-- KALIWA: Logo at Burger -->
+        <div class="nav-left">
+            <a href="../index.html" class="logo">
+                <img src="../assets/images/logo.jpg" alt="DSWD Logo" class="logo-mark">
+                <span>DSWD DONATION</span>
+            </a>
+            
+            <button id="navToggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+
+        <!-- KANAN: Navigation -->
+        <nav class="nav-menu">
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about-us.html">About Us</a></li>
+                <li><a href="donation-center.html">Donation Centers</a></li>
+                <li><a href="donation-map.html">Map</a></li>
+                <li><a href="donation-needs.html">Donation Needs</a></li>
+                <li><a href="donation-guidelines.html">Guidelines</a></li>
+                <li><a href="donate.html">Donate</a></li>
+                <li><a href="contact-us.html" class="active">Contact</a></li>
+            </ul>
+        </nav>
+
+    </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<main>
+
+    <!-- HERO BANNER -->
+    <section class="page-hero">
+        <img src="../assets/images/contact-banner.jpeg" alt="" class="page-hero-img" onerror="this.style.display='none'">
+        <div class="container page-hero-text">
+            <h1>Contact Us</h1>
+            <p>We're here to help. Reach out to us.</p>
+        </div>
+    </section>
+
+    <!-- CONTACT INFO + FORM -->
+    <section class="contact-section">
+        <div class="container">
+
+            <div class="contact-card">
+
+                <div class="contact-body">
+
+                    <!-- LEFT: CONTACT INFO -->
+                    <div class="contact-info">
+                        
+                        <div style="margin-bottom: 24px;">
+                            <label for="officeSelect" style="font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 8px; display: block;">Select DSWD Office</label>
+                            <select id="officeSelect" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--line); font-family: inherit; background: white; cursor: pointer;">
+                                <option value="ncr">NCR - National Capital Region</option>
+                                <option value="r1">Region I - Ilocos Region</option>
+                                <option value="r2">Region II - Cagayan Valley</option>
+                                <option value="r3">Region III - Central Luzon</option>
+                                <option value="r4a">Region IV-A - CALABARZON</option>
+                                <option value="r4b">Region IV-B - MIMAROPA</option>
+                                <option value="r5">Region V - Bicol Region</option>
+                                <option value="r6">Region VI - Western Visayas</option>
+                                <option value="r7">Region VII - Central Visayas</option>
+                                <option value="r8">Region VIII - Eastern Visayas</option>
+                                <option value="r9">Region IX - Zamboanga Peninsula</option>
+                                <option value="r10">Region X - Northern Mindanao</option>
+                                <option value="r11">Region XI - Davao Region</option>
+                                <option value="r12">Region XII - SOCCSKSARGEN</option>
+                                <option value="car">CAR - Cordillera Administrative Region</option>
+                                <option value="caraga">CARAGA - Caraga Region</option>
+                                <option value="nir">NIR - Negros Island Region</option>
+                            </select>
+                        </div>
+
+                        <div class="info-item">
+                            <span class="info-icon"><i data-lucide="phone" style="width:18px;height:18px;"></i></span>
+                            <span id="displayPhone">(02) 8931-8101</span>
+                        </div>
+
+                        <div class="info-item">
+                            <span class="info-icon"><i data-lucide="mail" style="width:18px;height:18px;"></i></span>
+                            <span id="displayEmail">dswdncr@dswd.gov.ph</span>
+                        </div>
+
+                        <div class="info-item">
+                            <span class="info-icon"><i data-lucide="map-pin" style="width:18px;height:18px;"></i></span>
+                            <span id="displayAddress">389 San Rafael St., corner Legarda St.,<br>Manila</span>
+                        </div>
+
+                        <hr class="info-divider">
+
+                        <div class="contact-socials">
+                            <a href="#" aria-label="Facebook" aria-disabled="true">f</a>
+                            <a href="#" aria-label="YouTube" aria-disabled="true">▶</a>
+                            <a href="#" aria-label="X" aria-disabled="true">X</a>
+                            <a href="#" aria-label="Website" aria-disabled="true">@</a>
+                        </div>
+
+                    </div>
+
+                    <!-- RIGHT: FORM -->
+                    <div class="contact-form">
+                        <h2>Send Us a Message</h2>
+
+                        <form id="contactForm" novalidate>
+
+                            <div class="form-field">
+                                <label for="name">Name <span class="req">*</span></label>
+                                <input type="text" id="name" name="name" placeholder="Juan Dela Cruz" autocomplete="name" maxlength="80">
+                                <div class="form-error"><i data-lucide="circle-alert"></i><span></span></div>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="email">Email <span class="req">*</span></label>
+                                <input type="email" id="email" name="email" placeholder="juan@email.com" autocomplete="email" maxlength="100">
+                                <div class="form-error"><i data-lucide="circle-alert"></i><span></span></div>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="message">Message <span class="req">*</span></label>
+                                <textarea id="message" name="message" maxlength="500" placeholder="How can we help you?"></textarea>
+                                <div class="form-error"><i data-lucide="circle-alert"></i><span></span></div>
+                                <div class="form-meta" id="msgMeta"><span id="msgCount">0</span>/500</div>
+                            </div>
+
+                            <button type="submit" class="form-submit" id="submitBtn">
+                                <span id="submitLabel">Send Message</span>
+                            </button>
+
+                            <p class="form-note" id="formNote" role="status" aria-live="polite" style="display:none;"></p>
+
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <div class="foot-grid">
+            <div>
+                <div class="logo">
+                    <img src="../assets/images/logo.jpg" alt="DSWD Logo" class="logo-mark">
+                    <span>DSWD</span>
+                </div>
+                <p>Department of Social Welfare and Development</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="about-us.html">About Us</a></li>
+                    <li><a href="donation-center.html">Donation Centers</a></li>
+                    <li><a href="donation-needs.html">Donation Needs</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact Us</h4>
+                <ul>
+                    <li style="display:flex; align-items:center; gap:8px;"><i data-lucide="phone" style="width:16px;height:16px;"></i> (02) 8931-8101</li>
+                    <li style="display:flex; align-items:center; gap:8px;"><i data-lucide="mail" style="width:16px;height:16px;"></i> dswdncr@dswd.gov.ph</li>
+                    <li style="display:flex; align-items:center; gap:8px;"><i data-lucide="map-pin" style="width:16px;height:16px;"></i> IBP Road, Constitution Hills, Quezon City</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Follow Us</h4>
+                <div class="socials">
+                    <a href="#" aria-label="Facebook" aria-disabled="true">f</a>
+                    <a href="#" aria-label="YouTube" aria-disabled="true">▶</a>
+                    <a href="#" aria-label="X" aria-disabled="true">X</a>
+                </div>
+            </div>
+        </div>
+        <p class="copyright">&copy; UNIT V | DSWD DONATION DRIVE.</p>
+    </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/forms.js"></script>
+
+<script>
+    // 1. Render Lucide Icons
+    document.addEventListener('DOMContentLoaded', function() {
+        if (window.lucide) lucide.createIcons();
+    });
+
+    // 2. Dynamic Contact Information Logic
+    document.addEventListener('DOMContentLoaded', function() {
+        // Dito naka-imbak ang totoong impormasyon ng bawat rehiyon
+        var officeData = {
+            'ncr': { phone: '(02) 8931-8101', email: 'dswdncr@dswd.gov.ph', address: '389 San Rafael St., corner Legarda St.,<br>Manila' },
+            'r1': { phone: '(072) 687-1700', email: 'fo1@dswd.gov.ph', address: 'Poro Point, San Fernando City,<br>La Union' },
+            'r2': { phone: '(078) 396-0900', email: 'fo2@dswd.gov.ph', address: 'Tuguegarao City, Cagayan' },
+            'r3': { phone: '(045) 961-2437', email: 'fo3@dswd.gov.ph', address: 'San Fernando City, Pampanga' },
+            'r4a': { phone: '(02) 8807-1519', email: 'fo4a@dswd.gov.ph', address: 'Alabang, Muntinlupa City' },
+            'r4b': { phone: '(02) 8524-0255', email: 'fo4b@dswd.gov.ph', address: 'Malate, Manila' },
+            'r5': { phone: '(052) 820-2211', email: 'fo5@dswd.gov.ph', address: 'Legazpi City, Albay' },
+            'r6': { phone: '(033) 321-1443', email: 'fo6@dswd.gov.ph', address: 'Molo, Iloilo City' },
+            'r7': { phone: '(032) 232-1100', email: 'fo7@dswd.gov.ph', address: 'Cebu City' },
+            'r8': { phone: '(053) 832-3917', email: 'fo8@dswd.gov.ph', address: 'Palo, Leyte' },
+            'r9': { phone: '(062) 955-2847', email: 'fo9@dswd.gov.ph', address: 'Zamboanga City' },
+            'r10': { phone: '(088) 858-7770', email: 'fo10@dswd.gov.ph', address: 'Cagayan de Oro City' },
+            'r11': { phone: '(082) 227-2457', email: 'fo11@dswd.gov.ph', address: 'Davao City' },
+            'r12': { phone: '(083) 228-8000', email: 'fo12@dswd.gov.ph', address: 'Koronadal City' },
+            'car': { phone: '(074) 444-3401', email: 'car@dswd.gov.ph', address: 'Baguio City' },
+            'caraga': { phone: '(085) 341-1151', email: 'caraga@dswd.gov.ph', address: 'Butuan City' },
+            'nir': { phone: '(035) 422-6000', email: 'nir@dswd.gov.ph', address: 'Dumaguete City, Negros Oriental' }
+        };
+
+        var selectBtn = document.getElementById('officeSelect');
+        var displayPhone = document.getElementById('displayPhone');
+        var displayEmail = document.getElementById('displayEmail');
+        var displayAddress = document.getElementById('displayAddress');
+
+        if (selectBtn) {
+            selectBtn.addEventListener('change', function() {
+                var selected = this.value;
+                var data = officeData[selected];
+
+                if (data) {
+                    displayPhone.textContent = data.phone;
+                    displayEmail.textContent = data.email;
+                    displayAddress.innerHTML = data.address;
+                }
+            });
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,242 @@
+/* ==========================================================
+   GENERAL, HEADER & MOBILE NAVIGATION
+   ========================================================== */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 30px 0;
+}
+
+/* --- KALIWA (Logo + Burger) --- */
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Itago ang burger sa Desktop */
+.nav-toggle {
+    display: none; 
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    width: 42px;
+    height: 42px;
+    cursor: pointer;
+    color: var(--navy);
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.nav-toggle:hover {
+    background: var(--bg);
+}
+
+.nav-toggle i {
+    width: 24px;
+    height: 24px;
+}
+
+/* --- KANAN (Nav Links) --- */
+.nav-menu {
+    display: flex;
+    align-items: center;
+}
+
+/* ==========================================================
+   MOBILE LAYOUT (Inayos at pinagsama para walang double spacing)
+   ========================================================== */
+@media (max-width: 992px) {
+    .nav-toggle {
+        display: inline-flex;
+    }
+
+    .nav {
+        flex-wrap: wrap; 
+        padding-bottom: 10px; /* Saktong space lang sa ilalim */
+    }
+
+    .nav-menu {
+        width: 100%;
+        order: 3;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+        padding: 15px 0 5px 0; /* Binawasan ang padding sa ilalim */
+        gap: 10px;
+        border-top: 1px solid var(--line);
+        margin-top: 10px;
+    }
+
+    .nav-links.nav-open {
+        display: flex;
+    }
+
+    .nav-links a {
+        font-size: 15px;
+        width: 100%;
+        display: block;
+        padding-bottom: 4px; /* Bawasan ang space sa ilalim ng text */
+    }
+
+    .nav-links a.active {
+        border-bottom: 2px solid var(--orange);
+        display: inline-block;
+        width: auto;
+    }
+}
+
+
+/* ==========================================================
+   PAGE: ABOUT US (INAYOS ANG LAYOUT)
+   ========================================================== */
+
+/* Mission / Vision */
+.about-intro {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 36px;
+    align-items: center;
+    padding: 44px 0 30px;
+}
+
+.about-intro .photo img {
+    width: 100%;
+    height: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(11,45,107,0.15);
+    display: block;
+    background: #cfd8ea;
+}
+
+.about-text h2 {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+}
+
+.about-text p {
+    font-size: 15px;
+    color: var(--ink);
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+
+/* Objectives & How We Help (Ipinagsama sa isang section para malinis) */
+.objectives-section {
+    padding: 20px 0 60px;
+}
+
+.objectives {
+    margin-bottom: 40px;
+}
+
+.objectives h2 {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 18px;
+}
+
+.objectives li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 15px;
+    margin-bottom: 14px;
+}
+
+.check {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--green);
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* How We Help Layout */
+.how-help {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: stretch;
+    background: #f4f7fc;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.how-help-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px;
+}
+
+.how-help h3 {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 12px;
+}
+
+.how-help p {
+    font-size: 15px;
+    color: var(--ink);
+    line-height: 1.7;
+}
+
+.how-help-photo {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+}
+
+.how-help-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Responsive (Tablet & Mobile) */
+@media (max-width: 900px) {
+    .about-intro, 
+    .how-help {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+    
+    .how-help-photo {
+        min-height: 250px;
+        order: -1; /* Ilagay ang image sa taas sa mobile */
+    }
+    
+    .how-help-text {
+        padding: 24px;
+    }
+}
