@@ -14,7 +14,6 @@
 <!-- HEADER -->
 <header style="position: sticky; top: 0; z-index: 9999;">
     <div class="container nav">
-        
         <div class="nav-left">
             <a href="../index.html" class="logo">
                 <img src="../assets/images/logo.jpg" alt="DSWD Logo" class="logo-mark">
@@ -24,7 +23,6 @@
                 <i data-lucide="menu"></i>
             </button>
         </div>
-
         <nav class="nav-menu">
             <ul class="nav-links">
                 <li><a href="../index.html">Home</a></li>
@@ -37,13 +35,12 @@
                 <li><a href="contact-us.html">Contact</a></li>
             </ul>
         </nav>
-
     </div>
 </header>
 
 <main>
     <section class="page-hero">
-        <img src="../assets/images/map-banner.jpeg" alt="" class="page-hero-img" onerror="this.style.display='none'">
+        <img src="/assets/images/map-banner.jpg" alt="" class="page-hero-img" onerror="this.style.display='none'">
         <div class="container page-hero-text">
             <h1>Donation Map</h1>
             <p>Find donation centers and disaster-affected areas across the Philippines.</p>
@@ -53,7 +50,7 @@
     <section class="map-page">
         <div class="container">
             
-            <!-- BAGONG DAGDAG: TOTAL COUNTERS -->
+            <!-- TOTAL COUNTERS -->
             <div style="display: flex; gap: 16px; margin-bottom: 20px; flex-wrap: wrap;">
                 <div style="background: #fff; padding: 16px 24px; border-radius: 10px; border: 1px solid var(--line); flex: 1; min-width: 200px; display: flex; align-items: center; gap: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.02);">
                     <div style="width: 48px; height: 48px; background: #e8f0ff; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
@@ -76,8 +73,31 @@
                 </div>
             </div>
 
-            <div class="filter-bar">
-                <input type="text" id="mapSearch" placeholder="Search locations by name or city...">
+            <!-- FILTER BAR WITH REGION DROPDOWN -->
+            <div class="filter-bar" style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;">
+                <input type="text" id="mapSearch" placeholder="Search locations by name or city..." style="flex: 1; min-width: 200px; padding: 10px 16px; border-radius: 8px; border: 1px solid #cfdcf7;">
+                
+                <!-- DROPDOWN PARA SA REGIONS -->
+                <select id="regionDropdown" style="padding: 10px 16px; border-radius: 8px; border: 1px solid #cfdcf7; font-family: inherit; color: #0B2D6B; font-weight: 600; outline: none; cursor: pointer; background: white;">
+                    <option value="">Zoom to Region...</option>
+                    <option value="16.6159, 120.3209">Region I - Ilocos Region</option>
+                    <option value="17.6132, 121.7270">Region II - Cagayan Valley</option>
+                    <option value="15.0637, 120.6565">Region III - Central Luzon</option>
+                    <option value="14.4081, 121.0415">Region IV-A - CALABARZON</option>
+                    <option value="14.5995, 120.9842">NCR - Metro Manila</option>
+                    <option value="13.1391, 123.7438">Region V - Bicol Region</option>
+                    <option value="10.7202, 122.5621">Region VI - Western Visayas</option>
+                    <option value="10.3157, 123.8854">Region VII - Central Visayas</option>
+                    <option value="11.1586, 124.9906">Region VIII - Eastern Visayas</option>
+                    <option value="6.9214, 122.0790">Region IX - Zamboanga Peninsula</option>
+                    <option value="8.4542, 124.6319">Region X - Northern Mindanao</option>
+                    <option value="7.0731, 125.6128">Region XI - Davao Region</option>
+                    <option value="6.4520, 124.8758">Region XII - SOCCSKSARGEN</option>
+                    <option value="16.4150, 120.5930">CAR - Cordillera</option>
+                    <option value="8.9475, 125.5406">CARAGA Region</option>
+                    <option value="9.3068, 123.3054">NIR - Negros Island Region</option>
+                </select>
+
                 <div class="filter-tabs" role="group" aria-label="Location category filter">
                     <button type="button" class="filter-tab active" data-category="all">All Locations</button>
                     <button type="button" class="filter-tab" data-category="center">Donation Centers</button>
@@ -85,8 +105,9 @@
                 </div>
             </div>
 
-            <div class="map-wrap" style="isolation: isolate; z-index: 1;">
-                <div id="donationMap" class="donation-map" role="region" aria-label="Interactive map of donation centers and affected areas"></div>
+            <!-- MAP CONTAINER -->
+            <div class="map-wrap" style="position: relative; z-index: 1;">
+                <div id="donationMap" class="donation-map" style="height: 500px; width: 100%; border-radius: 12px; z-index: 1;" role="region" aria-label="Interactive map of donation centers and affected areas"></div>
                 <div id="mapStatus" class="map-status" role="status" aria-live="polite">Loading map…</div>
                 <div class="map-legend" aria-label="Map legend">
                     <span class="legend-item"><span class="legend-dot legend-blue"></span> Donation Center</span>
@@ -141,11 +162,134 @@
     </div>
 </footer>
 
+<!-- PREMIUM MAP MODAL (EXACT DESIGN) -->
+<div class="modal-backdrop" id="mapModal">
+    <div class="premium-modal-box">
+        
+        <!-- Header Image -->
+        <div class="premium-modal-img-wrap" id="modalImageContainer" title="Click to view full image">
+            <img id="detailImg" src="" alt="Location Image" class="premium-modal-img">
+            <!-- DSWD Branding -->
+            <div class="modal-branding">
+                <img src="../assets/images/logo.jpg" alt="DSWD Logo" class="branding-logo">
+                <div class="branding-text">
+                    <strong>DSWD</strong>
+                    <span>Department of Social Welfare and Development</span>
+                </div>
+            </div>
+            <!-- Close Button -->
+            <button type="button" class="premium-modal-close" id="closeModal" aria-label="Close modal">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <!-- Philippine Flag Wave -->
+        <div class="ph-wave-divider">
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                <path fill="#0B2D6B" d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z"></path>
+                <path fill="#E53935" opacity="0.8" d="M0,96L80,90.7C160,85,320,75,480,80C640,85,800,107,960,112C1120,117,1280,107,1360,101.3L1440,96L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z"></path>
+                <path fill="#F59E0B" opacity="0.9" d="M0,112L80,106.7C160,101,320,91,480,96C640,101,800,123,960,128C1120,133,1280,123,1360,117.3L1440,112L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z"></path>
+            </svg>
+        </div>
+
+        <!-- Content -->
+        <div class="premium-modal-content">
+            
+            <!-- Title -->
+            <div class="modal-title-row">
+                <div class="icon-circle">
+                    <i data-lucide="map-pin" class="icon-white"></i>
+                </div>
+                <h2 id="detailTitle">Location Name</h2>
+            </div>
+
+            <!-- Status Section -->
+            <div class="modal-info-section">
+                <div class="info-icon-simple">
+                    <i data-lucide="users" class="icon-navy-large"></i>
+                </div>
+                <div class="info-text-wrap">
+                    <span class="info-label">Status:</span>
+                    <div id="detailStatus" class="info-value">High Priority – 540 families affected</div>
+                </div>
+            </div>
+
+            <!-- Needs Section -->
+            <div class="modal-info-section">
+                <div class="info-icon-simple">
+                    <i data-lucide="utensils" class="icon-navy-large"></i>
+                </div>
+                <div class="info-text-wrap">
+                    <span class="info-label">Needs:</span>
+                    <div id="detailNeeds" class="info-value">Food, Drinking Water, Tarpaulins</div>
+                </div>
+            </div>
+
+            <!-- Donate Button -->
+            <a id="detailDirections" href="#" class="premium-donate-btn">
+                <i data-lucide="heart" class="btn-heart"></i>
+                <span>Donate Here</span>
+                <i data-lucide="arrow-right" class="btn-arrow"></i>
+            </a>
+            
+            <!-- Bottom Skyline Decoration -->
+            <div class="modal-bottom-decoration">
+                <svg viewBox="0 0 1440 120" preserveAspectRatio="none" class="skyline-svg">
+                    <path fill="#e2e8f0" d="M0,120 L0,90 L30,90 L30,70 L60,70 L60,90 L100,90 L100,60 L120,60 L120,40 L140,40 L140,60 L160,60 L160,90 L220,90 L220,50 L250,50 L250,30 L280,30 L280,50 L310,50 L310,90 L380,90 L380,60 L400,60 L400,50 L420,50 L420,60 L450,60 L450,90 L520,90 L520,70 L550,70 L550,40 L570,40 L570,20 L590,20 L590,40 L610,40 L610,70 L640,70 L640,90 L720,90 L720,50 L760,50 L760,80 L820,80 L820,60 L850,60 L850,30 L870,30 L870,10 L890,10 L890,30 L910,30 L910,60 L940,60 L940,80 L1000,80 L1000,50 L1030,50 L1030,70 L1080,70 L1080,40 L1110,40 L1110,20 L1130,20 L1130,40 L1160,40 L1160,70 L1220,70 L1220,90 L1300,90 L1300,60 L1340,60 L1340,80 L1380,80 L1380,50 L1410,50 L1410,80 L1440,80 L1440,120 Z"></path>
+                </svg>
+                <div class="bottom-ribbon"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- IMAGE LIGHTBOX (Para sa Full Picture) -->
+<div class="lightbox-backdrop" id="imageLightbox">
+    <button class="lightbox-close" id="closeLightbox"><i data-lucide="x"></i></button>
+    <img id="lightboxImg" src="" alt="Full Image">
+</div>
+
+
+<!-- SCRIPTS -->
 <script src="https://unpkg.com/lucide@latest"></script>
 <script>if (window.lucide) lucide.createIcons();</script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="../assets/js/main.js"></script>
 <script src="../assets/js/map.js"></script>
+
+<script>
+    // ==========================================
+    // DROPDOWN ZOOM LOGIC (FIXED)
+    // ==========================================
+    document.addEventListener('DOMContentLoaded', function() {
+        var regionDropdown = document.getElementById('regionDropdown');
+        
+        if (regionDropdown) {
+            regionDropdown.addEventListener('change', function() {
+                var selectedCoords = this.value;
+                
+                // Hahanapin natin yung Leaflet Map instance gamit ang ID ng div
+                var mapElement = document.getElementById('donationMap');
+                var mapInstance = mapElement ? mapElement._leaflet_map : null;
+
+                if (mapInstance) {
+                    if (selectedCoords) {
+                        var coords = selectedCoords.split(',');
+                        var lat = parseFloat(coords[0]);
+                        var lng = parseFloat(coords[1]);
+                        // Mag-fly ang mapa papunta sa coordinates na may zoom level 9
+                        mapInstance.flyTo([lat, lng], 9, { duration: 1.5 });
+                    } else {
+                        // Kung pinili ang "Zoom to Region..." (default), babalik sa buong Pilipinas
+                        mapInstance.flyTo([12.8797, 121.7740], 6, { duration: 1.5 });
+                    }
+                } else {
+                    console.log("Hindi pa ready ang mapa. Hintayin lang ng 1 segundo.");
+                }
+            });
+        }
+    });
+</script>
 
 </body>
 </html>
