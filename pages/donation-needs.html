@@ -6,6 +6,7 @@
     <title>Donation Needs | DSWD</title>
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
     <link rel="icon" href="../assets/images/logo.jpg">
 
     <style>
@@ -13,7 +14,7 @@
         .need-card {
             cursor: pointer;
             transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-            text-decoration: none; /* Para walang underline kung gawing <a> tag */
+            text-decoration: none;
             color: inherit;
         }
         .need-card:hover {
@@ -27,6 +28,189 @@
             color: #5b6480; font-size: 14px;
             background: #f8faff; border: 1px dashed #cfdcf7;
             border-radius: 10px;
+        }
+
+        /* =========================================
+           PREMIUM REQUEST FOR ASSISTANCE MODAL CSS
+           ========================================= */
+        .premium-request-modal {
+            background: #ffffff; width: 95%; max-width: 1150px; max-height: 95vh;
+            border-radius: 26px; position: relative; box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+            display: flex; flex-direction: column; overflow-y: auto; overflow-x: hidden;
+            border: 4px solid rgba(255,255,255,0.8); margin: auto;
+        }
+
+        /* Header */
+        .prm-header {
+            position: relative; height: 140px; background: #082B70; 
+            display: flex; align-items: center; padding: 0 30px;
+            border-bottom: 4px solid #E53935;
+            flex-shrink: 0;
+        }
+        .prm-header-bg {
+            position: absolute; top: 0; right: 0; width: 40%; height: 100%;
+            background: url('../assets/images/DSWD PH REGION/16.jpg') center/cover;
+            opacity: 0.6; mask-image: linear-gradient(to left, black 50%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to left, black 50%, transparent 100%);
+        }
+        .prm-header-content { position: relative; z-index: 10; display: flex; align-items: center; gap: 15px; }
+        .prm-logo { width: 70px; height: 70px; border-radius: 10px; background: white; padding: 2px; }
+        .prm-header-text h2 { color: white; font-size: 28px; font-weight: 800; margin: 0 0 5px 0; }
+        .prm-header-text p { color: #F59E0B; font-size: 15px; font-style: italic; margin: 0; }
+        .prm-header-ribbon {
+            position: absolute; bottom: -4px; left: 0; width: 100%; height: 4px;
+            background: linear-gradient(90deg, #082B70 20%, #E53935 20%, #E53935 60%, #F59E0B 60%, #F59E0B 80%, #ffffff 80%); z-index: 10;
+        }
+        .prm-close {
+            position: absolute; top: 20px; right: 20px; width: 40px; height: 40px;
+            background: #ffffff; border: none; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); color: #082B70; z-index: 20; transition: transform 0.2s;
+        }
+        .prm-close:hover { transform: scale(1.1); }
+
+        /* Body / Layout */
+        .prm-body { display: flex; padding: 25px 30px; gap: 25px; background: #f8fafc; flex: 1; }
+        .prm-left { flex: 1.1; display: flex; flex-direction: column; }
+        .prm-right { flex: 0.9; display: flex; flex-direction: column; }
+
+        .prm-section-title {
+            background: #082B70; color: white; padding: 8px 15px;
+            border-radius: 20px; display: inline-flex; align-items: center; gap: 8px;
+            font-size: 14px; font-weight: 700; margin-bottom: 15px; align-self: flex-start;
+        }
+        .prm-section-title i { width: 16px; height: 16px; }
+
+        /* Form Fields */
+        .prm-form-group { margin-bottom: 12px; display: flex; flex-direction: column; }
+        .prm-form-group label {
+            font-size: 12px; font-weight: 700; color: #082B70; margin-bottom: 6px; 
+            display: flex; align-items: center; gap: 6px;
+        }
+        .prm-form-group label i { width: 14px; height: 14px; color: #64748b; }
+        .prm-form-group .req { color: #E53935; }
+
+        .prm-form-group input, .prm-form-group select, .prm-form-group textarea {
+            padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
+            font-family: inherit; font-size: 14px; color: #1e293b; background: white;
+        }
+        .prm-form-group input:focus, .prm-form-group select:focus, .prm-form-group textarea:focus {
+            outline: none; border-color: #1F6FEB; box-shadow: 0 0 0 3px rgba(31,111,235,0.1);
+        }
+        .prm-form-group textarea { resize: vertical; min-height: 70px; }
+
+        /* Side-by-side fields */
+        .prm-row { display: flex; gap: 15px; }
+        .prm-row .prm-form-group { flex: 1; }
+
+        /* Photo Upload */
+        .prm-upload-area {
+            border: 2px dashed #93c5fd; border-radius: 12px; background: #ffffff;
+            padding: 20px; text-align: center; cursor: pointer; transition: all 0.2s;
+            position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; min-height: 120px;
+        }
+        .prm-upload-area:hover { background: #eff6ff; border-color: #1F6FEB; }
+        .prm-upload-content { display: flex; flex-direction: column; align-items: center; gap: 5px; pointer-events: none; }
+        .upload-icon { width: 32px; height: 32px; color: #1F6FEB; margin-bottom: 5px; }
+        .prm-upload-content p { margin: 0; font-size: 13px; color: #1e293b; }
+        .prm-upload-content small { font-size: 11px; color: #64748b; }
+
+        /* Upload Preview */
+        .prm-upload-preview { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; z-index: 2; }
+        .prm-upload-preview img { max-height: 100px; object-fit: contain; border-radius: 6px; }
+        .prm-remove-img {
+            background: #FEF2F2; color: #E53935; border: 1px solid #FCA5A5;
+            padding: 4px 10px; border-radius: 15px; font-size: 11px; font-weight: 700; cursor: pointer;
+        }
+        .prm-remove-img:hover { background: #FEE2E2; }
+
+        /* Map */
+        .prm-map-container {
+            position: relative; width: 100%; height: 250px;
+            border-radius: 12px; overflow: hidden; border: 2px solid #e2e8f0; margin-bottom: 10px;
+        }
+        #requestMap { width: 100%; height: 100%; z-index: 1; }
+        .prm-btn-locate {
+            position: absolute; top: 10px; right: 10px; z-index: 10;
+            background: #082B70; color: white; border: none; padding: 8px 12px;
+            border-radius: 20px; font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 5px;
+            cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: background 0.2s;
+        }
+        .prm-btn-locate:hover { background: #1F6FEB; }
+        .prm-btn-locate i { width: 14px; height: 14px; }
+
+        .prm-info-box {
+            background: #e0f2fe; border: 1px solid #bae6fd; border-radius: 8px;
+            padding: 10px 12px; display: flex; align-items: flex-start; gap: 8px;
+            margin-bottom: 15px; color: #0369a1; font-size: 12px; font-weight: 500;
+        }
+        .prm-info-box i { width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px; }
+
+        /* Reminders */
+        .prm-reminders { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 15px; }
+        .prm-reminders h4 { margin: 0 0 10px 0; font-size: 14px; color: #082B70; display: flex; align-items: center; gap: 6px; }
+        .prm-reminders h4 i { width: 16px; height: 16px; }
+        .prm-reminders ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+        .prm-reminders li { font-size: 12px; color: #475569; display: flex; align-items: flex-start; gap: 8px; line-height: 1.4; }
+        .prm-reminders li i { width: 14px; height: 14px; color: #10b981; flex-shrink: 0; margin-top: 1px; }
+
+        /* Footer / Submit */
+                /* Footer / Submit */
+        .prm-footer { 
+            padding: 10px 30px 30px; 
+            background: #ffffff; 
+            display: flex; 
+            justify-content: center; /* Ito ang nagpapa-center */
+            align-items: center;
+        }
+        .prm-submit-btn {
+            width: 100%; 
+            max-width: 600px; /* Pinalapad natin nang konti para pantay sa dalawang column */
+            background: #D90000; 
+            color: white;
+            border: none; 
+            padding: 16px 20px; 
+            border-radius: 50px; 
+            font-size: 18px; 
+            font-weight: 800;
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; /* Para pantay ang icon sa gilid at text sa gitna */
+            cursor: pointer; 
+            box-shadow: 0 6px 20px rgba(217, 0, 0, 0.3); 
+            transition: all 0.3s;
+            margin: 0 auto; /* Ito ang nag-a-apply ng center alignment */
+        }
+        .prm-submit-btn span {
+            flex-grow: 1;
+            text-align: center;
+        }
+        .prm-submit-btn {
+            width: 80%; max-width: 500px; background: #D90000; color: white;
+            border: none; padding: 15px; border-radius: 50px; font-size: 18px; font-weight: 800;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            cursor: pointer; box-shadow: 0 6px 20px rgba(217, 0, 0, 0.3); transition: all 0.3s;
+        }
+        .prm-submit-btn:hover { background: #B30000; transform: translateY(-2px); }
+        .prm-submit-btn i { width: 20px; height: 20px; }
+        .prm-arrow { margin-left: auto; }
+
+        /* Decoration */
+        .prm-decoration { position: relative; height: 80px; background: #ffffff; overflow: hidden; border-radius: 0 0 26px 26px; }
+        .prm-skyline { position: absolute; bottom: 0; left: 0; width: 60%; height: 100%; }
+        .prm-skyline svg { width: 100%; height: 100%; }
+        .prm-slogan { position: absolute; bottom: 10px; left: 20px; color: white; font-size: 12px; font-weight: 600; font-style: italic; z-index: 5; }
+        .prm-ribbons { position: absolute; bottom: 0; right: 0; width: 50%; height: 100%; }
+        .prm-ribbon-navy { position: absolute; bottom: 0; right: 0; width: 100%; height: 60px; background: #082B70; border-radius: 100% 0 0 0; }
+        .prm-ribbon-red { position: absolute; bottom: 0; right: 0; width: 80%; height: 40px; background: #E53935; border-radius: 100% 0 0 0; z-index: 2; }
+        .prm-ribbon-yellow { position: absolute; bottom: 0; right: 0; width: 60%; height: 20px; background: #F59E0B; border-radius: 100% 0 0 0; z-index: 3; }
+        .prm-sun-icon { position: absolute; bottom: 5px; right: 15px; width: 45px; height: 45px; color: #F59E0B; z-index: 4; }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .prm-body { flex-direction: column; padding: 20px; }
+            .prm-footer { padding: 15px 20px; }
+            .prm-submit-btn { width: 100%; }
+            .prm-decoration { display: none; }
         }
     </style>
 </head>
@@ -85,7 +269,7 @@
                     <button type="button" class="filter-tab" data-priority="Low">Low</button>
                 </div>
             </div>
-            <button type="button" class="btn btn-primary" onclick="document.getElementById('requestModal').classList.add('open'); document.body.style.overflow='hidden';" style="display: flex; align-items: center; gap: 8px;">
+            <button type="button" class="btn btn-primary" onclick="document.getElementById('requestModal').classList.add('open'); document.body.style.overflow='hidden'; setTimeout(function(){ if(window.requestMapInstance){ window.requestMapInstance.invalidateSize(); } }, 300);" style="display: flex; align-items: center; gap: 8px;">
                 <i data-lucide="plus-circle" style="width:18px; height:18px;"></i> Request Assistance
             </button>
         </div>
@@ -138,88 +322,165 @@
     </div>
 </footer>
 
-<!-- REQUEST MODAL (Ito lang ang natirang modal) -->
+<!-- PREMIUM REQUEST FOR ASSISTANCE MODAL -->
 <div class="modal-backdrop" id="requestModal">
-    <div class="modal-box" style="max-width: 500px;">
-        <div class="modal-head">
-            <strong>Request for Assistance</strong>
-            <button type="button" class="modal-close" onclick="document.getElementById('requestModal').classList.remove('open'); document.body.style.overflow='';">&times;</button>
+    <div class="premium-request-modal">
+        
+        <div class="prm-header">
+            <div class="prm-header-bg"></div>
+            <div class="prm-header-content">
+                <img src="../assets/images/logo.jpg" alt="DSWD Logo" class="prm-logo">
+                <div class="prm-header-text">
+                    <h2>Request for Assistance</h2>
+                    <p>We are here to help. Please provide the necessary details.</p>
+                </div>
+            </div>
+            <div class="prm-header-ribbon"></div>
+            <button type="button" class="prm-close" onclick="document.getElementById('requestModal').classList.remove('open'); document.body.style.overflow='';">
+                <i data-lucide="x"></i>
+            </button>
         </div>
-        <div style="padding: 24px; overflow-y: auto; max-height: 70vh;">
-            <form id="requestForm">
-                <div class="form-field">
-                    <label>Area / Barangay Name <span class="req">*</span></label>
-                    <input type="text" id="reqArea" required placeholder="e.g. Brgy. San Isidro">
+
+        <div class="prm-body">
+            <div class="prm-left">
+                <div class="prm-section-title">
+                    <i data-lucide="user"></i> Personal Information
                 </div>
-                <div class="form-field">
-                    <label>City / Municipality <span class="req">*</span></label>
-                    <input type="text" id="reqCity" required placeholder="e.g. Cebu City">
+                
+                <form id="requestForm" class="prm-form">
+                    <div class="prm-form-group">
+                        <label><i data-lucide="home"></i> Area / Barangay Name <span class="req">*</span></label>
+                        <input type="text" id="reqArea" required placeholder="e.g. Brgy. San Isidro">
+                    </div>
+
+                    <div class="prm-row">
+                        <div class="prm-form-group">
+                            <label><i data-lucide="building"></i> City / Municipality <span class="req">*</span></label>
+                            <input type="text" id="reqCity" required placeholder="e.g. Cebu City">
+                        </div>
+                        <div class="prm-form-group">
+                            <label><i data-lucide="star"></i> Priority Level <span class="req">*</span></label>
+                            <select id="reqPriority" required>
+                                <option value="High">High Priority</option>
+                                <option value="Medium">Medium Priority</option>
+                                <option value="Low">Low Priority</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="prm-form-group">
+                        <label><i data-lucide="package"></i> Needed Items (comma separated) <span class="req">*</span></label>
+                        <input type="text" id="reqNeeds" required placeholder="e.g. Food, Water, Blankets">
+                    </div>
+
+                    <div class="prm-form-group">
+                        <label><i data-lucide="clipboard-list"></i> Situation / Reason <span class="req">*</span></label>
+                        <textarea id="reqReason" required placeholder="Describe the situation..."></textarea>
+                    </div>
+
+                    <div class="prm-form-group">
+                        <label><i data-lucide="map"></i> Nearest DSWD Region <span class="req">*</span></label>
+                        <select id="reqRegion" required>
+                            <option value="">Select region…</option>
+                            <option value="Region I - Ilocos Region - San Fernando City, La Union">Region I – Ilocos</option>
+                            <option value="Region II - Cagayan Valley - Tuguegarao City, Cagayan">Region II – Cagayan Valley</option>
+                            <option value="Region III - Central Luzon - San Fernando City, Pampanga">Region III – Central Luzon</option>
+                            <option value="Region IV-A - CALABARZON - Muntinlupa City">Region IV-A – CALABARZON</option>
+                            <option value="Region IV-B - MIMAROPA - Manila">Region IV-B – MIMAROPA</option>
+                            <option value="Region V - Bicol Region - Legazpi City, Albay">Region V – Bicol</option>
+                            <option value="Region VI - Western Visayas - Iloilo City">Region VI – Western Visayas</option>
+                            <option value="Region VII - Central Visayas - Cebu City">Region VII – Central Visayas</option>
+                            <option value="Region VIII - Eastern Visayas - Palo, Leyte">Region VIII – Eastern Visayas</option>
+                            <option value="Region IX - Zamboanga Peninsula - Zamboanga City">Region IX – Zamboanga Peninsula</option>
+                            <option value="Region X - Northern Mindanao - Cagayan de Oro City">Region X – Northern Mindanao</option>
+                            <option value="Region XI - Davao Region - Davao City">Region XI – Davao</option>
+                            <option value="Region XII - SOCCSKSARGEN - Koronadal City">Region XII – SOCCSKSARGEN</option>
+                            <option value="Region CAR - Cordillera Administrative Region - Baguio City">CAR – Cordillera</option>
+                            <option value="Region CARAGA - Caraga Region - Butuan City">CARAGA</option>
+                            <option value="Region NCR - National Capital Region - Metro Manila">NCR – Metro Manila</option>
+                        </select>
+                    </div>
+
+                    <div class="prm-section-title" style="margin-top: 10px;">
+                        <i data-lucide="camera"></i> Attach a Photo (Optional)
+                    </div>
+                    <div class="prm-upload-area" id="uploadArea">
+                        <input type="file" id="reqImageFile" accept="image/*" capture="environment" hidden>
+                        <div class="prm-upload-content" id="uploadContent">
+                            <i data-lucide="cloud-upload" class="upload-icon"></i>
+                            <p><strong>Click to upload or drag and drop</strong></p>
+                            <small>Supported formats: JPG, PNG, WEBP<br>Max size: 5MB</small>
+                        </div>
+                        <div class="prm-upload-preview" id="uploadPreview" style="display: none;">
+                            <img id="previewImg" src="" alt="Preview">
+                            <button type="button" class="prm-remove-img" id="removeImg">Remove Photo</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Hidden coords -->
+                    <input type="hidden" id="reqLat" value="">
+                    <input type="hidden" id="reqLng" value="">
+                </form>
+            </div>
+
+            <div class="prm-right">
+                <div class="prm-section-title">
+                    <i data-lucide="map-pin"></i> Select Your Location
                 </div>
-                <div class="form-field">
-                    <label>Priority Level <span class="req">*</span></label>
-                    <select id="reqPriority" required>
-                        <option value="High">High Priority</option>
-                        <option value="Medium">Medium Priority</option>
-                        <option value="Low">Low Priority</option>
-                    </select>
+                
+                <div class="prm-map-container">
+                    <div id="requestMap"></div>
+                    <button type="button" class="prm-btn-locate" id="useMyLocationBtn">
+                        <i data-lucide="crosshair"></i> Use My Location
+                    </button>
                 </div>
-                <div class="form-field">
-                    <label>Needed Items (comma separated) <span class="req">*</span></label>
-                    <input type="text" id="reqNeeds" required placeholder="e.g. Food, Water, Blankets">
+
+                <div class="prm-info-box">
+                    <i data-lucide="info"></i>
+                    <p>Click on the map to select your exact location. Your coordinates will be automatically saved.</p>
                 </div>
-                <div class="form-field">
-                    <label>Situation / Reason <span class="req">*</span></label>
-                    <textarea id="reqReason" required style="min-height: 80px;" placeholder="Describe the situation..."></textarea>
+
+                <div class="prm-reminders">
+                    <h4><i data-lucide="info"></i> Important Reminders</h4>
+                    <ul>
+                        <li><i data-lucide="check-circle"></i> Make sure to provide accurate information.</li>
+                        <li><i data-lucide="check-circle"></i> Attach a photo if possible (e.g. damaged house, flooded area, or other proof).</li>
+                        <li><i data-lucide="check-circle"></i> Your request will be reviewed by DSWD.</li>
+                    </ul>
                 </div>
-                <div class="form-field">
-                    <label>Upload Picture of the Situation</label>
-                    <input type="file" id="reqImageFile" accept="image/*">
-                    <small style="display:block; font-size:11.5px; color:#5b6480; margin-top:4px;">
-                        Ito ang lalabas sa modal bilang ebidensya ng pangyayari.
-                    </small>
-                </div>
-                <div class="form-field">
-                    <label>Nearest DSWD Region <span class="req">*</span></label>
-                    <select id="reqRegion" required>
-                        <option value="">Select region…</option>
-                        <option value="Region I - Ilocos Region - San Fernando City, La Union">Region I – Ilocos</option>
-                        <option value="Region II - Cagayan Valley - Tuguegarao City, Cagayan">Region II – Cagayan Valley</option>
-                        <option value="Region III - Central Luzon - San Fernando City, Pampanga">Region III – Central Luzon</option>
-                        <option value="Region IV-A - CALABARZON - Muntinlupa City">Region IV-A – CALABARZON</option>
-                        <option value="Region IV-B - MIMAROPA - Manila">Region IV-B – MIMAROPA</option>
-                        <option value="Region V - Bicol Region - Legazpi City, Albay">Region V – Bicol</option>
-                        <option value="Region VI - Western Visayas - Iloilo City">Region VI – Western Visayas</option>
-                        <option value="Region VII - Central Visayas - Cebu City">Region VII – Central Visayas</option>
-                        <option value="Region VIII - Eastern Visayas - Palo, Leyte">Region VIII – Eastern Visayas</option>
-                        <option value="Region IX - Zamboanga Peninsula - Zamboanga City">Region IX – Zamboanga Peninsula</option>
-                        <option value="Region X - Northern Mindanao - Cagayan de Oro City">Region X – Northern Mindanao</option>
-                        <option value="Region XI - Davao Region - Davao City">Region XI – Davao</option>
-                        <option value="Region XII - SOCCSKSARGEN - Koronadal City">Region XII – SOCCSKSARGEN</option>
-                        <option value="Region CAR - Cordillera Administrative Region - Baguio City">CAR – Cordillera</option>
-                        <option value="Region CARAGA - Caraga Region - Butuan City">CARAGA</option>
-                        <option value="Region NCR - National Capital Region - Metro Manila">NCR – Metro Manila</option>
-                    </select>
-                </div>
-                <div class="form-field">
-                <label>Latitude <span class="req">*</span></label>
-                <input type="number" id="reqLat" step="any" required placeholder="e.g. 10.3157" value="14.5995">
-                </div>
-                <div class="form-field">
-                <label>Longitude <span class="req">*</span></label>
-                <input type="number" id="reqLng" step="any" required placeholder="e.g. 123.8854" value="120.9842">
-                </div>
-                <p style="font-size: 11px; color: #5b6480; margin-top: -10px; margin-bottom: 15px;">
-                Tip: Pumunta sa Google Maps, i-right click ang eksaktong lokasyon, at kopyahin ang coordinates.
-                </p>
-                <button type="submit" class="form-submit" style="margin-top: 10px;">Submit Request</button>
-            </form>
+            </div>
         </div>
+
+        <div class="prm-footer">
+            <button type="submit" form="requestForm" class="prm-submit-btn">
+                <i data-lucide="send"></i>
+                <span>Submit Request</span>
+                <i data-lucide="chevron-right" class="prm-arrow"></i>
+            </button>
+        </div>
+
+        <div class="prm-decoration">
+            <div class="prm-skyline">
+                <svg viewBox="0 0 600 100" preserveAspectRatio="none">
+                    <path fill="#082B70" d="M0,100 L0,60 L20,60 L20,40 L40,40 L40,60 L60,60 L60,30 L80,30 L80,50 L100,50 L100,70 L120,70 L120,20 L150,20 L150,70 L170,70 L170,50 L190,50 L190,80 L220,80 L220,40 L250,40 L250,10 L260,10 L260,40 L280,40 L280,60 L300,60 L300,80 L350,80 L350,40 L380,40 L380,70 L420,70 L420,50 L450,50 L450,80 L480,80 L480,30 L500,30 L500,60 L520,60 L520,80 L550,80 L550,50 L580,50 L580,100 Z"></path>
+                </svg>
+                <span class="prm-slogan">Bayanihan para sa Lahat</span>
+            </div>
+            <div class="prm-ribbons">
+                <div class="prm-ribbon-navy"></div>
+                <div class="prm-ribbon-red"></div>
+                <div class="prm-ribbon-yellow"></div>
+                <i data-lucide="sun" class="prm-sun-icon"></i>
+            </div>
+        </div>
+
     </div>
 </div>
 
 <!-- SCRIPTS -->
 <script src="https://unpkg.com/lucide@latest"></script>
 <script>if (window.lucide) lucide.createIcons();</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="../assets/js/main.js"></script>
 
 <script>
@@ -261,7 +522,6 @@ document.addEventListener('DOMContentLoaded', function() {
                     needs: document.getElementById('reqNeeds').value.split(',').map(function(s){return s.trim();}).filter(Boolean),
                     reason: document.getElementById('reqReason').value,
                     desc: document.getElementById('reqReason').value,
-                    // KINUKUHA NA NATIN ANG TOTOONG LAT AT LNG
                     lat: parseFloat(document.getElementById('reqLat').value) || 14.5995,
                     lng: parseFloat(document.getElementById('reqLng').value) || 120.9842,
                     region: document.getElementById('reqRegion').value,
@@ -304,10 +564,8 @@ document.addEventListener('DOMContentLoaded', function() {
             
             var link = document.createElement('a');
             link.className = 'need-card';
-            // PAPUNTA SA MAP NA MAY DALANG ID
             link.href = 'donation-map.html?area=' + encodeURIComponent(area.id); 
             link.style.display = 'flex';
-
             link.setAttribute('data-priority', area.priority);
             var needsStr = area.needs.join(', ');
 
@@ -382,6 +640,163 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // START
     loadAllNeeds();
+
+    /* ==========================================
+       PREMIUM REQUEST MODAL LOGIC (Map & Upload)
+       ========================================== */
+    var requestMapInstance = null;
+    var requestMarker = null;
+
+    // Function para kunin ang Barangay, City, at Region base sa Lat/Lng
+    function getLocationDetails(lat, lng) {
+        fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=14&addressdetails=1`)
+            .then(response => response.json())
+            .then(data => {
+                if (data && data.address) {
+                    var address = data.address;
+                    
+                    // 1. Auto-fill Area / Barangay
+                    var areaName = address.village || address.suburb || address.neighbourhood || address.barangay || address.hamlet || "";
+                    document.getElementById('reqArea').value = areaName;
+
+                    // 2. Auto-fill City / Municipality
+                    var cityName = address.city || address.municipality || address.town || address.county || "";
+                    document.getElementById('reqCity').value = cityName;
+
+                    // 3. Auto-fill DSWD Region
+                    var regionCode = address.state || ""; 
+                    var regionSelect = document.getElementById('reqRegion');
+                    
+                    if (regionCode) {
+                        for (var i = 0; i < regionSelect.options.length; i++) {
+                            var optionText = regionSelect.options[i].text.toLowerCase();
+                            var optionValue = regionSelect.options[i].value.toLowerCase();
+                            var searchRegion = regionCode.toLowerCase();
+                            
+                            // Inayos ang typo: searchRegion na dapat, hindi searchRego
+                            if (optionText.includes(searchRegion) || optionValue.includes(searchRegion)) {
+                                regionSelect.selectedIndex = i;
+                                break;
+                            }
+                        }
+                    }
+                }
+            })
+            .catch(error => console.log("Geocoding error:", error));
+    }
+
+    // I-initialize ang Mapa kapag binuksan ang modal
+    var requestBtn = document.querySelector("button[onclick*='requestModal']");
+    if (requestBtn) {
+        requestBtn.addEventListener('click', function() {
+            setTimeout(function() {
+                if (!requestMapInstance) {
+                    requestMapInstance = L.map('requestMap').setView([12.8797, 121.7740], 6);
+                    window.requestMapInstance = requestMapInstance;
+                    
+                    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        maxZoom: 19,
+                        attribution: '&copy; OpenStreetMap'
+                    }).addTo(requestMapInstance);
+
+                    // Click event ng mapa (Isang beses lang ito dapat ma-register)
+                    requestMapInstance.on('click', function(e) {
+                        var lat = e.latlng.lat;
+                        var lng = e.latlng.lng;
+                        
+                        document.getElementById('reqLat').value = lat;
+                        document.getElementById('reqLng').value = lng;
+
+                        if (requestMarker) {
+                            requestMarker.setLatLng(e.latlng);
+                        } else {
+                            requestMarker = L.marker(e.latlng).addTo(requestMapInstance);
+                        }
+
+                        // Awtomatikong punan ang mga input fields!
+                        getLocationDetails(lat, lng);
+                    });
+                }
+                requestMapInstance.invalidateSize();
+            }, 300);
+        });
+    }
+
+    // "Use My Location" Button Logic
+    var locateBtn = document.getElementById('useMyLocationBtn');
+    if (locateBtn) {
+        locateBtn.addEventListener('click', function() {
+            if (navigator.geolocation) {
+                locateBtn.innerHTML = '<i data-lucide="loader"></i> Locating...';
+                if(window.lucide) lucide.createIcons();
+
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    var lat = position.coords.latitude;
+                    var lng = position.coords.longitude;
+
+                    if (requestMapInstance) {
+                        requestMapInstance.setView([lat, lng], 13);
+                        document.getElementById('reqLat').value = lat;
+                        document.getElementById('reqLng').value = lng;
+
+                        if (requestMarker) {
+                            requestMarker.setLatLng([lat, lng]);
+                        } else {
+                            requestMarker = L.marker([lat, lng]).addTo(requestMapInstance);
+                        }
+
+                        getLocationDetails(lat, lng);
+                    }
+                    
+                    locateBtn.innerHTML = '<i data-lucide="crosshair"></i> Use My Location';
+                    if(window.lucide) lucide.createIcons();
+
+                }, function(error) {
+                    alert("Sorry, we couldn't get your location. Please check your browser settings or click on the map instead.");
+                    locateBtn.innerHTML = '<i data-lucide="crosshair"></i> Use My Location';
+                    if(window.lucide) lucide.createIcons();
+                });
+            } else {
+                alert("Geolocation is not supported by your browser.");
+            }
+        });
+    }
+
+    // Image Upload Preview Logic
+    var uploadArea = document.getElementById('uploadArea');
+    var fileInput = document.getElementById('reqImageFile');
+    var uploadContent = document.getElementById('uploadContent');
+    var uploadPreview = document.getElementById('uploadPreview');
+    var previewImg = document.getElementById('previewImg');
+    var removeImgBtn = document.getElementById('removeImg');
+
+    if (uploadArea && fileInput) {
+        uploadArea.addEventListener('click', function(e) {
+            if (e.target !== removeImgBtn) {
+                fileInput.click();
+            }
+        });
+
+        fileInput.addEventListener('change', function() {
+            if (this.files && this.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    previewImg.src = e.target.result;
+                    uploadContent.style.display = 'none';
+                    uploadPreview.style.display = 'flex';
+                };
+                reader.readAsDataURL(this.files[0]);
+            }
+        });
+
+        removeImgBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            fileInput.value = '';
+            previewImg.src = '';
+            uploadPreview.style.display = 'none';
+            uploadContent.style.display = 'flex';
+        });
+    }
 });
 </script>
 
