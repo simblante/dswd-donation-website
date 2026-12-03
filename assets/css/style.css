@@ -117,7 +117,7 @@ footer a:hover { color: var(--orange); }
    PAGE: HOME
    ========================================================== */
 .hero-carousel { position: relative; height: 460px; overflow: hidden; color: var(--white); }
-.carousel-track { display: flex; height: 100%; width: 100%; transition: transform 0.6s ease; }
+.carousel-track { display: flex; height: 100%; width: 100%; transition: transform 0.4s ease; }
 .carousel-slide { position: relative; flex: 0 0 100%; width: 100%; height: 100%; display: flex; align-items: center; padding: 60px 10%; background-color: var(--navy); }
 .carousel-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .carousel-slide::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(11, 45, 107, 0.92), rgba(11, 45, 107, 0.65)); }
@@ -718,3 +718,360 @@ footer a:hover { color: var(--orange); }
 }
 
 
+/* =========================================
+   PREMIUM MAP MODAL (EXACT DESIGN)
+   ========================================= */
+
+.modal-backdrop {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(11, 45, 107, 0.6); backdrop-filter: blur(5px);
+    z-index: 99999; display: flex; align-items: center; justify-content: center;
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: all 0.3s ease;
+}
+.modal-backdrop.open { opacity: 1; visibility: visible; pointer-events: auto; }
+
+.premium-modal-box {
+    background: #ffffff; width: 100%; max-width: 550px; max-height: 95vh;
+    border-radius: 24px; overflow-y: auto; overflow-x: hidden;
+    position: relative; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+    transform: translateY(30px) scale(0.95);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex; flex-direction: column;
+}
+.modal-backdrop.open .premium-modal-box { transform: translateY(0) scale(1); }
+
+/* Image Header */
+.premium-modal-img-wrap {
+    position: relative; width: 100%; height: 240px;
+    background: #e2e8f0; flex-shrink: 0; cursor: pointer; /* Clickable cursor */
+    overflow: hidden;
+}
+.premium-modal-img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform 0.3s ease;
+}
+.premium-modal-img-wrap:hover .premium-modal-img { transform: scale(1.05); }
+
+/* Branding */
+.modal-branding {
+    position: absolute; top: 20px; left: 20px;
+    display: flex; align-items: center; gap: 10px; z-index: 10;
+}
+.branding-logo {
+    width: 45px; height: 45px; border-radius: 8px; background: white; padding: 3px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+.branding-text { display: flex; flex-direction: column; color: white; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+.branding-text strong { font-size: 20px; line-height: 1; letter-spacing: 1px; }
+.branding-text span { font-size: 9px; font-weight: 500; }
+
+/* Close Button */
+.premium-modal-close {
+    position: absolute; top: 20px; right: 20px;
+    width: 40px; height: 40px; background: #ffffff; border: none; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2); color: #0B2D6B; transition: all 0.2s; z-index: 10;
+}
+.premium-modal-close:hover { background: #f1f5f9; transform: scale(1.1); }
+
+/* Wave Divider */
+.ph-wave-divider { width: 100%; line-height: 0; margin-top: -45px; position: relative; z-index: 2; }
+.ph-wave-divider svg { width: 100%; height: 60px; }
+
+/* Content Area */
+.premium-modal-content { padding: 0 35px 0 35px; position: relative; z-index: 3; background: #ffffff; }
+
+/* Title */
+.modal-title-row { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; }
+.icon-circle {
+    width: 40px; height: 40px; background: #0B2D6B; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.icon-white { color: white; width: 26px; height: 26px; }
+.modal-title-row h2 { color: #0B2D6B; font-size: 26px; font-weight: 800; margin: 0; line-height: 1.2; }
+
+/* Info Sections */
+.modal-info-section {
+    display: flex; align-items: flex-start; gap: 15px;
+    margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #e2e8f0;
+}
+.modal-info-section:last-of-type { border-bottom: none; padding-bottom: 10px; }
+.info-icon-simple { width: 40px; display: flex; justify-content: center; padding-top: 2px; }
+.icon-navy-large { color: #0B2D6B; width: 28px; height: 28px; }
+.info-text-wrap { flex: 1; }
+.info-label { display: block; font-size: 16px; font-weight: 800; color: #0B2D6B; margin-bottom: 4px; }
+.info-value { font-size: 15px; font-weight: 500; color: #334155; line-height: 1.4; }
+
+/* Donate Button */
+.premium-donate-btn {
+    display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%;
+    background: #E53935; color: #ffffff; text-decoration: none; padding: 16px 24px;
+    border-radius: 50px; font-weight: 800; font-size: 18px; margin-top: 5px;
+    box-shadow: 0 8px 20px rgba(229, 57, 53, 0.4); transition: all 0.3s ease;
+}
+.premium-donate-btn:hover { background: #d32f2f; transform: translateY(-2px); box-shadow: 0 10px 25px rgba(229, 57, 53, 0.5); }
+.btn-heart { width: 22px; height: 22px; fill: white; }
+.btn-arrow { width: 22px; height: 22px; margin-left: auto; }
+
+/* Bottom Skyline & Ribbon */
+.modal-bottom-decoration { position: relative; width: 100%; height: 80px; margin-top: 10px; overflow: hidden; border-radius: 0 0 24px 24px; }
+.skyline-svg { position: absolute; bottom: 0; left: 0; width: 100%; height: 70px; z-index: 1; }
+.bottom-ribbon {
+    position: absolute; bottom: 0; left: 0; width: 100%; height: 15px;
+    background: linear-gradient(90deg, #0B2D6B 0%, #0B2D6B 40%, #E53935 40%, #E53935 70%, #F59E0B 70%, #F59E0B 100%);
+    z-index: 2;
+}
+
+/* IMAGE LIGHTBOX */
+.lightbox-backdrop {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.9); z-index: 100000;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; visibility: hidden; transition: all 0.3s ease;
+}
+.lightbox-backdrop.open { opacity: 1; visibility: visible; }
+#lightboxImg { max-width: 95%; max-height: 95vh; border-radius: 8px; box-shadow: 0 0 40px rgba(0,0,0,0.5); object-fit: contain; }
+.lightbox-close {
+    position: absolute; top: 20px; right: 30px; background: none; border: none;
+    color: white; cursor: pointer; transition: transform 0.2s;
+}
+.lightbox-close:hover { transform: scale(1.2); }
+.lightbox-close i { width: 40px; height: 40px; }
+
+/* Mobile Adjustments */
+@media (max-width: 600px) {
+    .premium-modal-box { max-width: 95%; border-radius: 18px; }
+    .premium-modal-img-wrap { height: 200px; }
+    .premium-modal-content { padding: 0 20px 0 20px; }
+    .modal-title-row h2 { font-size: 22px; }
+    .icon-circle { width: 40px; height: 40px; }
+    .icon-white { width: 20px; height: 20px; }
+    .premium-donate-btn { font-size: 16px; padding: 14px; }
+}
+
+
+
+/* =========================================
+   1. PREMIUM DONATION CENTER MODAL
+   ========================================= */
+
+/* Modal Backdrop */
+.modal-backdrop {
+    position: fixed; 
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(8, 43, 112, 0.6); 
+    backdrop-filter: blur(5px);
+    z-index: 99999; 
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; visibility: hidden; pointer-events: none; 
+    transition: all 0.3s ease;
+}
+.modal-backdrop.open { 
+    opacity: 1; visibility: visible; pointer-events: auto; 
+}
+
+/* Modal Box */
+.premium-center-modal {
+    background: #ffffff; 
+    width: 92%; max-width: 1350px; 
+    height: 90vh; max-height: 850px;
+    border-radius: 28px; 
+    position: relative; 
+    box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+    transform: translateY(20px) scale(0.97); 
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex; flex-direction: column; 
+    overflow: hidden; 
+    border: 4px solid rgba(255,255,255,0.8);
+}
+.modal-backdrop.open .premium-center-modal { 
+    transform: translateY(0) scale(1); 
+}
+
+/* HEADER */
+.pcm-header { 
+    position: relative; height: 200px; 
+    background: #082B70; flex-shrink: 0; 
+    display: flex; align-items: center; 
+}
+.pcm-header-bg { 
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+    object-fit: cover; opacity: 0.5; 
+    cursor: pointer; transition: opacity 0.3s; 
+}
+.pcm-header-bg:hover { opacity: 0.7; }
+.pcm-header-overlay { 
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+    background: linear-gradient(90deg, #082B70 40%, rgba(8,43,112,0.5) 80%, transparent 100%); 
+    pointer-events: none; 
+}
+.pcm-branding { 
+    position: relative; z-index: 10; display: flex; align-items: center; 
+    padding: 0 40px; width: 100%; gap: 15px; 
+}
+.pcm-logo { 
+    width: 70px; height: 70px; border-radius: 10px; 
+    background: white; padding: 3px; 
+}
+.pcm-branding-text h1 { 
+    color: white; font-size: 32px; font-weight: 900; margin: 0; line-height: 1; 
+}
+.pcm-branding-text span { 
+    color: #ffffff; font-size: 10px; font-weight: 500; 
+    display: block; margin-top: 4px; opacity: 0.9; 
+}
+.pcm-divider-line { 
+    width: 2px; height: 50px; background: rgba(255,255,255,0.4); margin: 0 15px; 
+}
+.pcm-header-title h2 { 
+    color: white; font-size: 26px; font-weight: 700; margin: 0 0 5px 0; 
+}
+.pcm-header-title p { 
+    color: #F59E0B; font-size: 15px; font-style: italic; margin: 0; font-weight: 500; 
+}
+
+
+/* Close Button */
+.pcm-close { 
+    position: absolute; top: 20px; right: 25px; width: 45px; height: 45px; 
+    background: #ffffff; border: none; border-radius: 50%; 
+    display: flex; align-items: center; justify-content: center; 
+    cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); 
+    color: #082B70; transition: all 0.2s; z-index: 20; 
+}
+.pcm-close:hover { transform: scale(1.1); background: #f1f5f9; }
+.pcm-close i { width: 24px; height: 24px; }
+
+/* BODY (TWO COLUMNS) */
+.pcm-body { 
+    display: flex; flex: 1; overflow: hidden; 
+    padding: 30px 40px; gap: 40px; background: #ffffff; z-index: 5; 
+}
+
+/* LEFT COLUMN */
+.pcm-left { 
+    flex: 0 0 45%; display: flex; flex-direction: column; 
+    overflow-y: auto; padding-right: 10px; 
+}
+.pcm-left::-webkit-scrollbar { width: 6px; }
+.pcm-left::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+/* Map Pin Icon Fix (Walang bilog) */
+.pcm-title-row { display: flex; align-items: center; gap: 10px; margin-bottom: 5px; }
+.pcm-pin-icon { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.pcm-pin-icon i { color: #082B70; width: 36px; height: 36px; fill: #082B70; stroke: white; stroke-width: 1.5px; }
+.pcm-title-row h3 { color: #082B70; font-size: 28px; font-weight: 800; margin: 0; line-height: 1.1; }
+
+.pcm-location-row { 
+    display: flex; align-items: center; gap: 8px; color: #1e293b; 
+    font-weight: 600; font-size: 15px; margin-bottom: 15px; margin-left: 50px; 
+}
+.pcm-location-row i { color: #082B70; width: 16px; height: 16px; }
+.pcm-description { color: #475569; font-size: 15px; line-height: 1.6; margin-bottom: 20px; }
+
+/* Status Card */
+.pcm-status-card { 
+    background: #FEF2F2; border: 1px solid #FCA5A5; border-radius: 16px; 
+    padding: 15px 20px; display: flex; align-items: center; gap: 15px; margin-bottom: 20px; 
+}
+.pcm-status-icon { 
+    width: 40px; height: 40px; background: #E53935; border-radius: 10px; 
+    display: flex; align-items: center; justify-content: center; color: white; flex-shrink: 0; 
+}
+.pcm-status-icon i { width: 20px; height: 20px; }
+.pcm-status-text { flex: 1; }
+.pcm-label { font-size: 11px; font-weight: 800; color: #991B1B; letter-spacing: 1px; display: block; margin-bottom: 2px; }
+.pcm-status-text strong { font-size: 16px; color: #082B70; }
+.pcm-active-badge { 
+    background: #D1FAE5; color: #047857; padding: 5px 10px; border-radius: 20px; 
+    font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 5px; 
+}
+.pcm-active-badge i { width: 14px; height: 14px; }
+
+/* Info Sections */
+.pcm-info-section { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 10px; }
+.pcm-icon-box { width: 40px; display: flex; justify-content: center; padding-top: 2px; color: #082B70; }
+.pcm-icon-box i { width: 24px; height: 24px; }
+.pcm-info-section .pcm-label { color: #082B70; font-size: 13px; margin-bottom: 3px; }
+.pcm-info-section p { font-size: 15px; color: #1e293b; margin: 0; font-weight: 500; }
+.pcm-divider { height: 1px; background: #e2e8f0; margin: 10px 0 15px 0; }
+
+/* Directions Button */
+.pcm-btn-directions { 
+    background: #D90000; color: white; text-decoration: none; 
+    display: flex; align-items: center; justify-content: center; gap: 10px; 
+    padding: 16px; border-radius: 50px; font-size: 17px; font-weight: 800; 
+    margin-top: auto;  transition: all 0.3s; 
+}
+.pcm-btn-directions:hover { background: #B30000; transform: translateY(-2px); }
+.pcm-btn-directions i { width: 22px; height: 22px; }
+.pcm-btn-arrow { margin-left: auto; }
+
+/* RIGHT COLUMN (MAP) */
+.pcm-right { flex: 1; display: flex; flex-direction: column; }
+.pcm-map-wrapper { 
+    width: 100%; height: 100%; border-radius: 18px; 
+    overflow: hidden; border: 2px solid #e2e8f0; 
+    position: relative; background: #f8fafc; 
+}
+#modalMap { width: 100%; height: 100%; z-index: 1; }
+
+/* BOTTOM DECORATION */
+.pcm-footer-decor { position: relative; height: 70px; background: #ffffff; overflow: hidden; flex-shrink: 0; }
+.pcm-skyline { position: absolute; bottom: 0; left: 0; width: 50%; height: 100%; }
+.pcm-skyline svg { width: 100%; height: 100%; opacity: 0.9; }
+.pcm-bottom-ribbons { position: absolute; bottom: 0; right: 0; width: 50%; height: 100%; }
+.pcm-ribbon-navy { position: absolute; bottom: 0; right: 0; width: 100%; height: 55px; background: #082B70; border-radius: 100% 0 0 0; }
+.pcm-ribbon-red { position: absolute; bottom: 0; right: 0; width: 80%; height: 35px; background: #E53935; border-radius: 100% 0 0 0; z-index: 2; }
+.pcm-ribbon-yellow { position: absolute; bottom: 0; right: 0; width: 60%; height: 18px; background: #F59E0B; border-radius: 100% 0 0 0; z-index: 3; }
+.pcm-sun-icon { position: absolute; bottom: 5px; right: 15px; width: 35px; height: 35px; color: #F59E0B; z-index: 4; }
+
+/* =========================================
+   2. IMAGE LIGHTBOX (Click to Zoom)
+   ========================================= */
+.lightbox-backdrop {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.9); z-index: 100000;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; visibility: hidden; transition: all 0.3s ease;
+}
+.lightbox-backdrop.open { opacity: 1; visibility: visible; }
+#lightboxImg { 
+    max-width: 95%; max-height: 95vh; 
+    border-radius: 8px; box-shadow: 0 0 40px rgba(0,0,0,0.5); 
+    object-fit: contain; 
+}
+.lightbox-close { 
+    position: absolute; top: 20px; right: 30px; 
+    background: none; border: none; color: white; 
+    cursor: pointer; transition: transform 0.2s; 
+}
+.lightbox-close:hover { transform: scale(1.2); }
+.lightbox-close i { width: 40px; height: 40px; }
+
+/* Clickable Cards */
+.detail-card-img { cursor: pointer; transition: transform 0.2s; }
+.detail-card-img:hover { transform: scale(1.02); }
+
+/* =========================================
+   3. MOBILE RESPONSIVENESS (Para sa Modal)
+   ========================================= */
+@media (max-width: 1024px) {
+    .pcm-body { flex-direction: column; overflow-y: auto; padding: 20px; gap: 20px; }
+    .pcm-left { flex: none; padding-right: 0; overflow: visible; }
+    .pcm-right { height: 350px; flex: none; }
+    .pcm-header-title { display: none; }
+    .pcm-divider-line { display: none; }
+}
+
+@media (max-width: 600px) {
+    .premium-center-modal { height: 95vh; border-radius: 20px; }
+    .pcm-header { height: 150px; }
+    .pcm-branding { padding: 0 15px; gap: 10px; }
+    .pcm-logo { width: 50px; height: 50px; }
+    .pcm-branding-text h1 { font-size: 24px; }
+    .pcm-title-row h3 { font-size: 22px; }
+    .pcm-location-row { margin-left: 0; }
+    .pcm-right { height: 300px; }
+}
