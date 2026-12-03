@@ -7,6 +7,136 @@
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="../assets/css/responsive.css">
     <link rel="icon" href="../assets/images/logo.jpg">
+    
+    <!-- BAGONG CSS PARA SA MAGANDANG RECEIPT UI -->
+    <style>
+        .dn-success {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .dn-success-icon {
+            width: 70px;
+            height: 70px;
+            background: #e8f5e9;
+            color: #28a745;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        .dn-success-icon i {
+            width: 35px;
+            height: 35px;
+        }
+        .dn-success h2 {
+            color: #0B2D6B;
+            margin-bottom: 10px;
+        }
+        .dn-success p {
+            color: #5b6480;
+            margin-bottom: 30px;
+            font-size: 15px;
+        }
+
+        /* --- MAGANDANG UI PARA SA DONATION SUMMARY --- */
+        .dn-summary-wrapper {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            max-width: 550px;
+            margin: 0 auto 30px auto;
+            overflow: hidden;
+            text-align: left;
+        }
+
+        .summary-header {
+            background: #0B2D6B;
+            color: white;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .summary-title {
+            font-weight: 700;
+            font-size: 15px;
+            letter-spacing: 1px;
+        }
+
+        .summary-date {
+            font-size: 13px;
+            color: #cbd5e1;
+        }
+
+        .summary-content {
+            padding: 24px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px dashed #e2e8f0;
+            font-size: 14px;
+        }
+
+        .summary-row:last-child {
+            border-bottom: none;
+        }
+
+        .summary-label {
+            color: #64748b;
+            font-weight: 500;
+            flex: 1;
+        }
+
+        .summary-value {
+            color: #1e293b;
+            font-weight: 600;
+            flex: 2;
+            text-align: right;
+            word-break: break-word;
+        }
+
+        .summary-value.highlight {
+            color: #F59E0B;
+            font-weight: 700;
+        }
+
+        .summary-value.text-italic {
+            font-weight: 400;
+            font-style: italic;
+            color: #64748b;
+        }
+
+        .summary-divider {
+            height: 2px;
+            background: #e2e8f0;
+            margin: 16px 0;
+            border-radius: 2px;
+        }
+        
+        .dn-again {
+            background: #F59E0B;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.3s;
+        }
+        .dn-again:hover {
+            background: #d97706;
+        }
+    </style>
 </head>
 <body>
 
@@ -153,13 +283,16 @@
                     </p>
                 </div>
 
-                <!-- SUCCESS VIEW -->
+                <!-- SUCCESS VIEW (BAGONG DESIGN) -->
                 <div class="dn-success" id="successView" role="status" aria-live="polite" style="display:none;">
                     <div class="dn-success-icon"><i data-lucide="check"></i></div>
                     <h2>Thank you for your generosity!</h2>
                     <p>We received your donation information and will contact you shortly to arrange the next steps.</p>
 
-                    <div class="dn-summary" id="summary"></div>
+                    <!-- DITO NAKALAGAY ANG MAGANDANG RECEIPT UI -->
+                    <div class="dn-summary-wrapper">
+                        <div id="summary"></div>
+                    </div>
 
                     <button type="button" class="dn-again" id="againBtn">
                         <i data-lucide="heart-handshake"></i> Make another donation
@@ -241,6 +374,121 @@
                 }
             }
         }
+    });
+
+    // BAGONG LOGIC PARA SA VALIDATION AT MAGANDANG SUMMARY
+    document.getElementById('donationForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // Kunin ang mga values
+        var fullName = document.getElementById('fullName');
+        var email = document.getElementById('email');
+        var contact = document.getElementById('contact');
+        var donationType = document.getElementById('donationType');
+        var center = document.getElementById('center');
+        var message = document.getElementById('message');
+
+        var isValid = true;
+
+        // Helper function para magpakita ng error
+        function showError(field, msg) {
+            var wrap = field.closest('.form-field');
+            if (wrap) {
+                wrap.classList.add('invalid');
+                var err = wrap.querySelector('.form-error span');
+                if (err) err.textContent = msg;
+            }
+            isValid = false;
+        }
+
+        // Helper function para magtanggal ng error
+        function clearError(field) {
+            var wrap = field.closest('.form-field');
+            if (wrap) {
+                wrap.classList.remove('invalid');
+                var err = wrap.querySelector('.form-error span');
+                if (err) err.textContent = '';
+            }
+        }
+
+        // 1. I-CHECK LAHAT NG FIELDS KUNG MAY LAMAN
+        [fullName, email, contact, donationType, center].forEach(clearError);
+
+        if (fullName.value.trim().length < 2) {
+            showError(fullName, 'Please enter your full name.');
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())) {
+            showError(email, 'Please enter a valid email address.');
+        }
+        if (!/^(09\d{9}|\+639\d{9})$/.test(contact.value.replace(/[\s\-()]/g, ''))) {
+            showError(contact, 'Use a valid PH number (e.g. 09171234567).');
+        }
+        if (!donationType.value) {
+            showError(donationType, 'Please select a donation type.');
+        }
+        if (!center.value) {
+            showError(center, 'Please select a preferred center.');
+        }
+
+        // KUNG MAY MALI, HUWAG ITULOY
+        if (!isValid) return;
+
+        // 2. KUNG VALID LAHAT, GUMAWA NG RECEIPT
+        var summaryHTML = `
+            <div class="summary-header">
+                <span class="summary-title">DONATION RECEIPT</span>
+                <span class="summary-date">${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</span>
+            </div>
+            <div class="summary-content">
+                <div class="summary-row">
+                    <span class="summary-label">Full Name</span>
+                    <span class="summary-value">${fullName.value.trim()}</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">Email Address</span>
+                    <span class="summary-value">${email.value.trim()}</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">Contact Number</span>
+                    <span class="summary-value">${contact.value.trim()}</span>
+                </div>
+                <div class="summary-divider"></div>
+                <div class="summary-row">
+                    <span class="summary-label">Donation Type</span>
+                    <span class="summary-value highlight">${donationType.value}</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">Preferred Center</span>
+                    <span class="summary-value">${center.value}</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">Message</span>
+                    <span class="summary-value text-italic">${message.value.trim() ? message.value.trim() : 'No message provided'}</span>
+                </div>
+            </div>
+        `;
+
+        // Ipasok ang HTML sa summary div
+        document.getElementById('summary').innerHTML = summaryHTML;
+
+        // Palitan ang view
+        document.getElementById('formView').style.display = 'none';
+        document.getElementById('successView').style.display = 'block';
+    });
+
+    // Logic para sa "Make another donation" button
+    document.getElementById('againBtn').addEventListener('click', function() {
+        var form = document.getElementById('donationForm');
+        form.reset();
+        
+        // Tanggalin ang mga pulang error marks
+        form.querySelectorAll('.form-field').forEach(function (f) {
+            f.classList.remove('invalid');
+        });
+        
+        document.getElementById('msgCount').textContent = '0';
+        document.getElementById('successView').style.display = 'none';
+        document.getElementById('formView').style.display = 'block';
     });
 </script>
 
