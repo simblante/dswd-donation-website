@@ -1,10 +1,5 @@
 /* ==========================================================
    forms.js — Donate + Contact form validation
-   ==========================================================
-   IMPORTANT (academic prototype):
-   - No backend. No real transmission. No payment gateway.
-   - This is front-end validation only.
-   - Success message is clearly a demonstration.
    ========================================================== */
 
 (function () {
@@ -34,7 +29,6 @@
     }
 
     function isValidPhone(v) {
-        // PH-style: 09XXXXXXXXX or +639XXXXXXXXX
         var digits = v.replace(/[\s\-()]/g, '');
         return /^(09\d{9}|\+639\d{9})$/.test(digits);
     }
@@ -86,7 +80,7 @@
             var ok = true;
 
             if (!fullName || fullName.value.trim().length < 2) {
-                setError(fullName, 'Please enter your full name (at least 2 characters).');
+                setError(fullName, 'Please enter your full name.');
                 ok = false;
             }
             if (!email || !isValidEmail(email.value.trim())) {
@@ -94,7 +88,7 @@
                 ok = false;
             }
             if (!contact || !isValidPhone(contact.value.trim())) {
-                setError(contact, 'Use a valid PH number (e.g. 09171234567 or +639171234567).');
+                setError(contact, 'Use a valid PH number (e.g. 09171234567).');
                 ok = false;
             }
             if (!type || !type.value) {
@@ -110,8 +104,9 @@
 
         form.addEventListener('submit', function (e) {
             e.preventDefault();
-            if (submitting) return; // prevent double submit
+            if (submitting) return; 
 
+            // 1. VALIDATION
             if (!validate()) {
                 var firstInvalid = form.querySelector('.form-field.invalid input, .form-field.invalid select');
                 if (firstInvalid) firstInvalid.focus();
@@ -122,34 +117,55 @@
             if (submitBtn) submitBtn.disabled = true;
             if (submitLabel) submitLabel.textContent = 'Submitting…';
 
-            // Simulate short processing time (front-end only)
+            // 2. RECEIPT LOGIC
             setTimeout(function () {
                 if (summary) {
-                    summary.textContent = '';
-                    var rows = [
-                        ['Name', fullName.value.trim()],
-                        ['Email', email.value.trim()],
-                        ['Contact', contact.value.trim()],
-                        ['Donation Type', type.value],
-                        ['Preferred Center', center.value],
-                        ['Message', (message.value || '—').trim()]
-                    ];
-                    var dl = document.createElement('dl');
-                    rows.forEach(function (r) {
-                        var dt = document.createElement('dt');
-                        dt.textContent = r[0];
-                        var dd = document.createElement('dd');
-                        dd.textContent = r[1];
-                        dl.appendChild(dt);
-                        dl.appendChild(dd);
-                    });
-                    summary.appendChild(dl);
+                    var fullNameVal = fullName.value.trim();
+                    var emailVal = email.value.trim();
+                    var contactVal = contact.value.trim();
+                    var typeVal = type.value;
+                    var centerVal = center.value;
+                    var messageVal = message.value.trim() || 'No message provided';
+
+                    summary.innerHTML = `
+                        <div class="summary-header">
+                            <span class="summary-title">DONATION RECEIPT</span>
+                            <span class="summary-date">${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</span>
+                        </div>
+                        <div class="summary-content">
+                            <div class="summary-row">
+                                <span class="summary-label">Full Name</span>
+                                <span class="summary-value">${fullNameVal}</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="summary-label">Email Address</span>
+                                <span class="summary-value">${emailVal}</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="summary-label">Contact Number</span>
+                                <span class="summary-value">${contactVal}</span>
+                            </div>
+                            <div class="summary-divider"></div>
+                            <div class="summary-row">
+                                <span class="summary-label">Donation Type</span>
+                                <span class="summary-value highlight">${typeVal}</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="summary-label">Preferred Center</span>
+                                <span class="summary-value">${centerVal}</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="summary-label">Message</span>
+                                <span class="summary-value text-italic">${messageVal}</span>
+                            </div>
+                        </div>
+                    `;
                 }
 
+                // 3. SHOW SUCCESS VIEW
                 if (formView) formView.style.display = 'none';
                 if (successView) successView.style.display = 'block';
 
-                // Reset state for next submission
                 submitting = false;
                 if (submitBtn) submitBtn.disabled = false;
                 if (submitLabel) submitLabel.textContent = 'Submit Donation Information';
@@ -163,6 +179,8 @@
                     f.classList.remove('invalid');
                 });
                 if (summary) summary.textContent = '';
+                var msgCount = document.getElementById('msgCount');
+                if (msgCount) msgCount.textContent = '0';
                 if (successView) successView.style.display = 'none';
                 if (formView) formView.style.display = 'block';
             });
@@ -222,6 +240,7 @@
                     formNote.style.display = 'block';
                 }
                 form.reset();
+                var msgCount = document.getElementById('msgCount');
                 if (msgCount) msgCount.textContent = '0';
                 submitting = false;
                 if (submitBtn) submitBtn.disabled = false;
