@@ -2,7 +2,7 @@
    main.js — Global website functionality
    ========================================================== */
 
-(function () {
+document.addEventListener('DOMContentLoaded', function () {
     'use strict';
 
     /* ---------- 1. ACTIVE NAV STATE ---------- */
@@ -20,16 +20,16 @@
     /* ---------- 2. MOBILE NAV TOGGLE ---------- */
     function initMobileNav() {
         var toggle = document.getElementById('navToggle');
-        var nav = document.querySelector('.nav-links');
+        var nav = document.querySelector('.nav-menu');
         if (!toggle || !nav) return;
 
         toggle.addEventListener('click', function () {
-            var isOpen = nav.classList.toggle('nav-open');
+            var isOpen = nav.classList.toggle('open');
             toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         });
     }
 
-    /* ---------- 3. HERO CAROUSEL ---------- */
+    /* ---------- 3. HERO CAROUSEL (AUTO-ROTATE) ---------- */
     function initCarousel() {
         var track = document.getElementById('carouselTrack');
         if (!track) return;
@@ -42,7 +42,7 @@
         var nextBtn = document.getElementById('nextBtn');
         var current = 0;
         var timer = null;
-        var INTERVAL = 6000;
+        var INTERVAL = 5000; // 5 seconds auto-rotate
 
         function goTo(index) {
             if (index < 0) index = slides.length - 1;
@@ -59,7 +59,7 @@
 
         function startAuto() {
             stopAuto();
-            timer = setInterval(next, INTERVAL);
+            timer = setInterval(next, INTERVAL); // Dito nangyayari ang automatic
         }
         function stopAuto() {
             if (timer) { clearInterval(timer); timer = null; }
@@ -75,15 +75,11 @@
             });
         });
 
+        // Pause kapag tinututukan o itinapat ang mouse
         track.addEventListener('mouseenter', stopAuto);
         track.addEventListener('mouseleave', startAuto);
         track.addEventListener('focusin', stopAuto);
         track.addEventListener('focusout', startAuto);
-
-        document.addEventListener('keydown', function (e) {
-            if (e.key === 'ArrowLeft') { prev(); startAuto(); }
-            if (e.key === 'ArrowRight') { next(); startAuto(); }
-        });
 
         goTo(0);
         startAuto();
@@ -120,46 +116,9 @@
         });
     }
 
-    /* ---------- 6. MAP MODAL ---------- */
+    /* ---------- 6. PREMIUM CENTER MODAL ---------- */
     var modalInitialized = false;
-    var miniMap = null;
-    var miniMarker = null;
-
-    function ensureMap(mapContainer, lat, lng) {
-        if (!mapContainer) return;
-
-        if (typeof L === 'undefined') {
-            mapContainer.innerHTML = '<p style="padding:18px;text-align:center;color:#5b6480;">Map preview unavailable.</p>';
-            return;
-        }
-
-        // Kung bagong container (e.g. na-render ulit), i-reset ang miniMap
-        if (miniMap && miniMap.getContainer() !== mapContainer) {
-            try { miniMap.remove(); } catch (err) {}
-            miniMap = null;
-            miniMarker = null;
-        }
-
-        if (!miniMap) {
-            miniMap = L.map(mapContainer, { zoomControl: true, scrollWheelZoom: false });
-            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                maxZoom: 19,
-                attribution: '&copy; OpenStreetMap contributors'
-            }).addTo(miniMap);
-        }
-
-        miniMap.setView([lat, lng], 12);
-
-        if (miniMarker) {
-            miniMarker.setLatLng([lat, lng]);
-        } else {
-            miniMarker = L.marker([lat, lng]).addTo(miniMap);
-        }
-
-        setTimeout(function () {
-            if (miniMap) miniMap.invalidateSize();
-        }, 80);
-    }
+    var pcmMapInstance = null;
 
     function closeModal() {
         var modal = document.getElementById('mapModal');
@@ -172,73 +131,75 @@
         var modal = document.getElementById('mapModal');
         if (!modal) return;
 
-        var modalTitle = document.getElementById('modalTitle');
-        var detailTitle = document.getElementById('detailTitle');
-        var detailLocation = document.getElementById('detailLocation');
-        var detailStatus = document.getElementById('detailStatus');
-        var detailItems = document.getElementById('detailItems');
-        var detailCoords = document.getElementById('detailCoords');
-        var detailImg = document.getElementById('detailImg');
-        var detailDesc = document.getElementById('detailDesc');
-        var detailFacebook = document.getElementById('detailFacebook');
-        var detailDirections = document.getElementById('detailDirections');
-        var donateModalBtn = document.getElementById('donateFromModalBtn');
-        var mapContainer = document.getElementById('modalMap');
-
         var title = btn.getAttribute('data-title') || 'Location';
         var location = btn.getAttribute('data-location') || '';
         var status = btn.getAttribute('data-status') || '';
         var items = btn.getAttribute('data-items') || '';
-        var desc = btn.getAttribute('data-desc') || '';
+        var desc = btn.getAttribute('data-desc') || 'No description provided.';
         var coords = btn.getAttribute('data-coords') || '';
-        var imgSrc = btn.getAttribute('data-image') || '';
-        var fbLink = btn.getAttribute('data-facebook') || 'https://www.facebook.com/dswdgovph';
-        var region = btn.getAttribute('data-region') || '';
+        var imgSrc = btn.getAttribute('data-image') || '../assets/images/logo.jpg';
         var lat = parseFloat(btn.getAttribute('data-lat'));
         var lng = parseFloat(btn.getAttribute('data-lng'));
 
-        if (modalTitle) modalTitle.textContent = title;
-        if (detailTitle) detailTitle.textContent = title;
-        if (detailLocation) detailLocation.textContent = location;
-        if (detailStatus) detailStatus.textContent = status;
-        if (detailItems) detailItems.textContent = items;
-        if (detailCoords) detailCoords.textContent = coords;
-        if (detailDesc) detailDesc.textContent = desc || 'No description provided.';
+        var elTitle = document.getElementById('pcmTitle');
+        if(elTitle) elTitle.textContent = title;
+        
+        var elOfficeName = document.getElementById('pcmOfficeName');
+        if(elOfficeName) elOfficeName.textContent = title;
+        
+        var elLocation = document.getElementById('pcmLocation');
+        if(elLocation) elLocation.textContent = location;
+        
+        var elStatus = document.getElementById('pcmStatus');
+        if(elStatus) elStatus.textContent = status;
+        
+        var elItems = document.getElementById('pcmItems');
+        if(elItems) elItems.textContent = items;
+        
+        var elDesc = document.getElementById('pcmDesc');
+        if(elDesc) elDesc.textContent = desc;
+        
+        var elCoords = document.getElementById('pcmCoords');
+        if(elCoords) elCoords.textContent = coords;
+        
+        var elImg = document.getElementById('pcmHeaderImg');
+        if(elImg) elImg.src = imgSrc;
 
-        if (detailImg) {
-            if (imgSrc) {
-                detailImg.src = imgSrc;
-                detailImg.style.display = 'block';
-            } else {
-                detailImg.removeAttribute('src');
-                detailImg.style.display = 'none';
-            }
-        }
-
-        if (detailFacebook) detailFacebook.href = fbLink;
-
-        if (detailDirections) {
+        var directionsBtn = document.getElementById('pcmDirections');
+        if (directionsBtn) {
             if (!isNaN(lat) && !isNaN(lng)) {
-                detailDirections.href = 'https://www.google.com/maps/dir/?api=1&destination=' + lat + ',' + lng;
+                directionsBtn.href = 'https://www.google.com/maps/dir/?api=1&destination=' + lat + ',' + lng;
             } else {
-                detailDirections.href = '#';
-            }
-        }
-
-        if (donateModalBtn) {
-            if (region) {
-                donateModalBtn.href = 'donate.html?center=' + encodeURIComponent(region);
-                donateModalBtn.style.display = 'block';
-            } else {
-                donateModalBtn.style.display = 'none';
+                directionsBtn.href = '#';
             }
         }
 
         modal.classList.add('open');
         document.body.style.overflow = 'hidden';
 
-        if (!isNaN(lat) && !isNaN(lng)) {
-            setTimeout(function () { ensureMap(mapContainer, lat, lng); }, 50);
+        if (!isNaN(lat) && !isNaN(lng) && typeof L !== 'undefined') {
+            setTimeout(function () {
+                if (pcmMapInstance) {
+                    pcmMapInstance.remove();
+                }
+                
+                pcmMapInstance = L.map('modalMap', { zoomControl: true, scrollWheelZoom: false }).setView([lat, lng], 13);
+                
+                L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    maxZoom: 19,
+                    attribution: '&copy; OpenStreetMap'
+                }).addTo(pcmMapInstance);
+
+                var customIcon = L.divIcon({
+                    className: 'custom-marker',
+                    html: '<span class="marker-pin" style="background:#E53935; width:24px; height:24px; display:block; border-radius:50%; border:3px solid white; box-shadow:0 2px 5px rgba(0,0,0,0.3);"></span>',
+                    iconSize: [24, 24],
+                    iconAnchor: [12, 12]
+                });
+                
+                L.marker([lat, lng], { icon: customIcon }).addTo(pcmMapInstance);
+                pcmMapInstance.invalidateSize();
+            }, 200);
         }
 
         var closeBtn = document.getElementById('closeModal');
@@ -258,7 +219,6 @@
                 openModal(btn);
             });
         });
-
         if (window.lucide) window.lucide.createIcons();
     }
 
@@ -289,22 +249,58 @@
         bindMapTriggers();
     }
 
-    /* ---------- 7. INIT ---------- */
-    document.addEventListener('DOMContentLoaded', function () {
-        setActiveNav();
-        initMobileNav();
-        initCarousel();
-        initSmoothScroll();
-        initMapDeepLinks();
-        initMapModal();
+    /* ---------- 7. IMAGE LIGHTBOX ---------- */
+    function initLightbox() {
+        var lightbox = document.getElementById('imageLightbox');
+        var lightboxImg = document.getElementById('lightboxImg');
+        var closeLightbox = document.getElementById('closeLightbox');
 
-        window.initMapModal = initMapModal;
-        window.__bindMapTriggers = bindMapTriggers;
-        window.__openMapModal = openModal;
-        window.__closeMapModal = closeModal;
-    });
+        if (!lightbox || !lightboxImg || !closeLightbox) return;
+
+        function openLightbox(src) {
+            if (!src || src.includes('logo.jpg')) return;
+            lightboxImg.src = src;
+            lightbox.classList.add('open');
+        }
+
+        closeLightbox.addEventListener('click', function() {
+            lightbox.classList.remove('open');
+        });
+        
+        lightbox.addEventListener('click', function(e) {
+            if (e.target === lightbox) lightbox.classList.remove('open');
+        });
+
+        document.addEventListener('click', function(e) {
+            if (e.target && e.target.id === 'pcmHeaderImg') {
+                openLightbox(e.target.src);
+            }
+        });
+
+        document.addEventListener('click', function(e) {
+            if (e.target && e.target.classList.contains('detail-card-img')) {
+                openLightbox(e.target.src);
+            }
+        });
+
+        if (window.lucide) window.lucide.createIcons();
+    }
+
+    /* ---------- 8. INIT ALL ---------- */
+    setActiveNav();
+    initMobileNav();
+    initCarousel();
+    initSmoothScroll();
+    initMapDeepLinks();
+    initMapModal();
+    initLightbox();
+
+    window.initMapModal = initMapModal;
+    window.__bindMapTriggers = bindMapTriggers;
+    window.__openMapModal = openModal;
+    window.__closeMapModal = closeModal;
 
     document.addEventListener('cardsLoaded', function () {
         if (window.__bindMapTriggers) window.__bindMapTriggers();
     });
-})();
+});
