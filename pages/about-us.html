@@ -7,26 +7,535 @@
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="../assets/css/responsive.css">
     <link rel="icon" href="../assets/images/logo.jpg">
+    
+    <!-- CSS PARA SA EXACT ABOUT US DESIGN -->
+    <style>
+        /* =========================================
+           ABOUT US PAGE - EXACT REFERENCE DESIGN
+           ========================================= */
+        
+        .au-wrapper {
+            background-color: #ffffff;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: #102B5C;
+            overflow-x: hidden;
+        }
+
+        /* 1. HERO BANNER */
+        .au-hero {
+            position: relative;
+            background: linear-gradient(135deg, #05245F 0%, #082D72 100%);
+            min-height: 280px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .au-hero-content {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .au-hero-content h1 {
+            color: #ffffff;
+            font-size: clamp(36px, 5vw, 56px);
+            font-weight: 800;
+            margin: 0 0 15px 0;
+            line-height: 1.1;
+        }
+        
+        .au-hero-line {
+            width: 80px;
+            height: 5px;
+            background: #E31837;
+            margin-bottom: 20px;
+            border-radius: 3px;
+        }
+        
+        .au-hero-content p {
+            color: #EAF2FF;
+            font-size: clamp(16px, 2vw, 20px);
+            max-width: 550px;
+            margin: 0;
+            line-height: 1.5;
+            font-weight: 500;
+        }
+        
+        /* Image at Curves sa Hero */
+        .au-hero-img-wrap {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 55%;
+            height: 100%;
+            z-index: 1;
+            clip-path: ellipse(100% 150% at 100% 50%);
+        }
+        
+        .au-hero-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .au-hero-img-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to right, #082D72 0%, rgba(8, 45, 114, 0.4) 100%);
+        }
+
+        .au-hero-bottom-curve {
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 50px;
+            z-index: 5;
+        }
+
+        /* 2. MISSION & VISION */
+        .au-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .au-mv-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: -50px; /* Overlap sa hero curve */
+            position: relative;
+            z-index: 10;
+            margin-bottom: 50px;
+        }
+        
+        .au-mv-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 30px;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            box-shadow: 0 10px 30px rgba(8, 45, 114, 0.08);
+            border: 1px solid #EAF2FF;
+        }
+        
+        .au-mv-icon {
+            width: 70px;
+            height: 70px;
+            background: #EAF2FF;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .au-mv-icon i {
+            width: 36px;
+            height: 36px;
+            color: #082D72;
+        }
+        
+        .au-mv-text h3 {
+            color: #082D72;
+            font-size: 24px;
+            font-weight: 800;
+            margin: 0 0 12px 0;
+        }
+        
+        .au-mv-text p {
+            color: #526581;
+            font-size: 15px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* 3. OBJECTIVES */
+        .au-section-title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .au-section-title h2 {
+            color: #082D72;
+            font-size: clamp(24px, 3vw, 32px);
+            font-weight: 800;
+            margin: 0;
+            white-space: nowrap;
+        }
+        
+        .au-line {
+            height: 2px;
+            background: #082D72;
+            flex-grow: 1;
+            max-width: 200px;
+            opacity: 0.15;
+        }
+        
+        .au-obj-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .au-obj-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(8, 45, 114, 0.05);
+            border: 1px solid #EAF2FF;
+            transition: transform 0.3s;
+        }
+        
+        .au-obj-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .au-obj-card i {
+            width: 45px;
+            height: 45px;
+            color: #082D72;
+            margin-bottom: 15px;
+        }
+        
+        .au-obj-card p {
+            color: #102B5C;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* 4. DISCLAIMER */
+        .au-disclaimer {
+            background: #EAF2FF;
+            border: 1px solid #c6d9f5;
+            border-radius: 16px;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .au-disclaimer i {
+            color: #082D72;
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+        
+        .au-disclaimer p {
+            color: #102B5C;
+            font-size: 14px;
+            font-weight: 600;
+            margin: 0;
+            z-index: 2;
+        }
+        
+        .au-disclaimer-stripes {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 150px;
+            height: 100%;
+            background: repeating-linear-gradient(-45deg, #082D72, #082D72 15px, #E31837 15px, #E31837 30px);
+            clip-path: polygon(50% 0, 100% 0, 100% 100%, 0% 100%);
+        }
+
+        /* 5. GALLERY */
+        .au-gallery-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+        
+        .au-gallery-title h2 {
+            color: #082D72;
+            font-size: clamp(24px, 3vw, 32px);
+            font-weight: 800;
+            margin: 0 0 10px 0;
+        }
+        
+        .au-gallery-title p {
+            color: #526581;
+            font-size: 15px;
+            margin: 0;
+        }
+        
+        .au-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 60px;
+        }
+        
+        .au-gal-card {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            height: 200px;
+            cursor: pointer;
+        }
+        
+        .au-gal-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+        
+        .au-gal-card:hover img {
+            transform: scale(1.08);
+        }
+        
+        .au-gal-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px 15px 15px;
+            background: linear-gradient(to top, rgba(8,45,114,0.95), transparent);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        /* 6. TEAM SECTION */
+        .au-team-bg {
+            background: #F4F8FF;
+            padding: 60px 0;
+            border-radius: 40px 40px 0 0;
+        }
+        
+        /* Team Leader */
+        .au-leader-card {
+            background: #ffffff;
+            border: 2px solid #082D72;
+            border-radius: 20px;
+            max-width: 700px;
+            margin: 0 auto 40px auto;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(8,45,114,0.1);
+        }
+        
+        .au-leader-header {
+            background: #082D72;
+            color: #ffffff;
+            padding: 15px;
+            text-align: center;
+            font-weight: 800;
+            font-size: 16px;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .au-leader-body {
+            display: flex;
+            padding: 30px;
+            gap: 30px;
+        }
+        
+        .au-leader-photo {
+            width: 250px;
+            height: 300px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #EAF2FF;
+            position: relative;
+            flex-shrink: 0;
+        }
+        
+        .au-leader-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .au-leader-stripes {
+            position: absolute;
+            bottom: 0; left: 0; width: 100%; height: 40%;
+            background: repeating-linear-gradient(45deg, #E31837, #E31837 10px, #082D72 10px, #082D72 20px);
+            opacity: 0.2;
+            z-index: 1;
+            clip-path: polygon(0 40%, 100% 10%, 100% 100%, 0% 100%);
+        }
+        
+        .au-leader-info h3 {
+            color: #082D72;
+            font-size: 28px;
+            font-weight: 800;
+            margin: 0 0 5px 0;
+        }
+        
+        .au-badge {
+            display: inline-block;
+            background: #EAF2FF;
+            color: #1556A5;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .au-leader-contribs h4 {
+            color: #102B5C;
+            font-size: 16px;
+            margin: 0 0 10px 0;
+        }
+        
+        .au-leader-contribs ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        
+        .au-leader-contribs li {
+            color: #526581;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 6px;
+        }
+
+        /* UI Designers */
+        .au-members-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        
+        .au-member-card {
+            background: #ffffff;
+            border: 2px solid #082D72;
+            border-radius: 16px;
+            overflow: hidden;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 30px rgba(8,45,114,0.06);
+        }
+        
+        .au-member-header {
+            background: #082D72;
+            color: #ffffff;
+            padding: 12px;
+            font-size: 12px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            letter-spacing: 1px;
+        }
+        
+        .au-member-photo {
+            height: 220px;
+            background: #EAF2FF;
+        }
+        
+        .au-member-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .au-member-name {
+            background: #082D72;
+            color: #ffffff;
+            padding: 15px 10px;
+        }
+        
+        .au-member-name h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 700;
+        }
+        
+        .au-member-name p {
+            margin: 3px 0 0 0;
+            font-size: 12px;
+            opacity: 0.8;
+        }
+        
+        .au-member-footer {
+            padding: 15px;
+            flex-grow: 1;
+        }
+        
+        .au-member-footer h4 {
+            color: #102B5C;
+            font-size: 12px;
+            margin: 0 0 6px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .au-member-footer p {
+            color: #526581;
+            font-size: 13.5px;
+            margin: 0;
+            line-height: 1.4;
+            font-weight: 500;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 1024px) {
+            .au-members-grid { grid-template-columns: repeat(2, 1fr); }
+            .au-hero-img-wrap { width: 60%; }
+            .au-obj-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .au-hero-content h1 { font-size: 36px; }
+            .au-hero-img-wrap { width: 100%; opacity: 0.3; clip-path: none; }
+            .au-mv-grid { grid-template-columns: 1fr; margin-top: -20px; }
+            .au-gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .au-leader-body { flex-direction: column; align-items: center; text-align: center; padding: 20px; }
+            .au-leader-contribs ul { text-align: left; display: inline-block; }
+            .au-disclaimer { flex-direction: column; text-align: center; gap: 10px; }
+            .au-disclaimer-stripes { display: none; }
+        }
+
+        @media (max-width: 480px) {
+            .au-obj-grid { grid-template-columns: 1fr; }
+            .au-gallery-grid { grid-template-columns: 1fr; }
+            .au-members-grid { grid-template-columns: 1fr; }
+            .au-leader-photo { width: 100%; max-width: 250px; }
+        }
+    </style>
 </head>
 <body>
 
-<!-- HEADER -->
+<!-- HEADER (PRESERVED) -->
 <header>
     <div class="container nav">
-        
-        <!-- KALIWA: Logo at Burger -->
         <div class="nav-left">
             <a href="../index.html" class="logo">
                 <img src="../assets/images/logo.jpg" alt="DSWD Logo" class="logo-mark">
                 <span>DSWD DONATION</span>
             </a>
-            
             <button id="navToggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
                 <i data-lucide="menu"></i>
             </button>
         </div>
-
-        <!-- KANAN: Navigation -->
         <nav class="nav-menu">
             <ul class="nav-links">
                 <li><a href="../index.html">Home</a></li>
@@ -39,70 +548,235 @@
                 <li><a href="contact-us.html">Contact</a></li>
             </ul>
         </nav>
-
     </div>
 </header>
 
 <!-- MAIN CONTENT -->
-<main>
+<main class="au-wrapper">
 
-    <!-- HERO BANNER -->
-    <section class="page-hero">
-        <img src="../assets/images/about-banner.jpeg" alt="" class="page-hero-img" onerror="this.style.display='none'">
-        <div class="container page-hero-text">
+    <!-- 1. HERO BANNER -->
+    <section class="au-hero">
+        <div class="au-hero-content">
             <h1>About Us</h1>
+            <div class="au-hero-line"></div>
             <p>Working together for a more compassionate and resilient Philippines.</p>
         </div>
+        <div class="au-hero-img-wrap">
+            <!-- Palitan ang src kapag may totoong image ka na -->
+            <img src="https://images.unsplash.com/photo-1593113589914-07599018dd2a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="DSWD Relief">
+            <div class="au-hero-img-overlay"></div>
+        </div>
+        <!-- Curved bottom edge ng Hero -->
+        <svg class="au-hero-bottom-curve" viewBox="0 0 1440 50" preserveAspectRatio="none">
+            <path fill="#ffffff" d="M0,50 C320,0 720,0 1440,50 L1440,50 L0,50 Z"></path>
+        </svg>
     </section>
 
-    <div class="container">
-
-        <!-- MISSION & VISION -->
-        <section class="about-intro">
-            <div class="photo">
-                <img src="../assets/images/images.jpg" alt="DSWD staff greeting a community member" onerror="this.style.display='none'">
+    <div class="au-container">
+        
+        <!-- 2. MISSION & VISION -->
+        <section class="au-mv-grid">
+            <div class="au-mv-card">
+                <div class="au-mv-icon"><i data-lucide="target"></i></div>
+                <div class="au-mv-text">
+                    <h3>Our Mission</h3>
+                    <p>To lead in the delivery of social welfare and development services for the poor, vulnerable, and disadvantaged, and to empower them towards a better life.</p>
+                </div>
             </div>
-
-            <div class="about-text">
-                <h2>Our Mission</h2>
-                <p>To lead in the formulation, implementation, and coordination of social welfare and development policies and programs for and with the poor, vulnerable, and disadvantaged.</p>
-
-                <h2>Our Vision</h2>
-                <p>The Department of Social Welfare and Development envisions all Filipinos free from hunger and poverty, have equal access to opportunities, enabled by a fair, just, and peaceful society.</p>
+            <div class="au-mv-card">
+                <div class="au-mv-icon"><i data-lucide="eye"></i></div>
+                <div class="au-mv-text">
+                    <h3>Our Vision</h3>
+                    <p>A disaster-resilient, self-reliant, and progressive Philippines where no one is left behind.</p>
+                </div>
             </div>
         </section>
 
-        <!-- OBJECTIVES & HOW WE HELP -->
-        <section class="objectives-section">
-            <div class="objectives">
+        <!-- 3. OBJECTIVES -->
+        <section>
+            <div class="au-section-title">
+                <span class="au-line"></span>
                 <h2>Our Objectives</h2>
-                <ul>
-                    <li><span class="check">&#10003;</span> Provide immediate relief and assistance to disaster victims.</li>
-                    <li><span class="check">&#10003;</span> Implement effective social protection programs.</li>
-                    <li><span class="check">&#10003;</span> Promote inclusive and sustainable development.</li>
-                </ul>
+                <span class="au-line"></span>
             </div>
-
-            <div class="how-help">
-                <div class="how-help-text">
-                    <h3>How We Help Communities</h3>
-                    <p>Through donations, partnerships, and programs, the DSWD helps build safer, stronger, and more resilient communities across the Philippines.</p>
+            <div class="au-obj-grid">
+                <div class="au-obj-card">
+                    <i data-lucide="users"></i>
+                    <p>Protect the vulnerable and disadvantaged sectors.</p>
                 </div>
-                <div class="how-help-photo">
-                    <img src="../assets/images/volunteers.png" alt="DSWD volunteers helping a community" onerror="this.style.background='#cfd8ea'; this.style.opacity='0.5';">
+                <div class="au-obj-card">
+                    <i data-lucide="hand-heart"></i>
+                    <p>Provide social welfare services and programs.</p>
+                </div>
+                <div class="au-obj-card">
+                    <i data-lucide="shield-check"></i>
+                    <p>Build resilience against disasters and crises.</p>
+                </div>
+                <div class="au-obj-card">
+                    <i data-lucide="chart-no-axes-combined"></i>
+                    <p>Promote inclusive and sustainable development.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. DISCLAIMER -->
+        <section class="au-disclaimer">
+            <i data-lucide="info"></i>
+            <p>Note: This website is created for project purposes only and is not an official DSWD website.</p>
+            <div class="au-disclaimer-stripes"></div>
+        </section>
+
+        <!-- 5. GALLERY -->
+        <section>
+            <div class="au-gallery-title">
+                <h2>Our Community in Action</h2>
+                <p>Discover the meaningful programs, services, and community initiatives that help improve the lives of Filipino families.</p>
+            </div>
+            <div class="au-gallery-grid">
+                <div class="au-gal-card">
+                    <img src="https://roxascity.gov.ph/wp-content/uploads/2022/10/PaengPH-Barra-Relief-Goods-Distribution-2-1024x545.jpg" alt="Relief Goods">
+                    <div class="au-gal-overlay">Relief Goods Distribution</div>
+                </div>
+                <div class="au-gal-card">
+                    <img src="https://images.unsplash.com/photo-1526976668912-1a811878dd37?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Outreach">
+                    <div class="au-gal-overlay">Community Outreach Programs</div>
+                </div>
+                <div class="au-gal-card">
+                    <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Education">
+                    <div class="au-gal-overlay">Educational Assistance</div>
+                </div>
+                <div class="au-gal-card">
+                    <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Feeding">
+                    <div class="au-gal-overlay">Feeding Programs</div>
+                </div>
+                <div class="au-gal-card">
+                    <img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Disaster">
+                    <div class="au-gal-overlay">Disaster Response</div>
+                </div>
+                <div class="au-gal-card">
+                    <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Welfare">
+                    <div class="au-gal-overlay">Social Welfare Assistance</div>
                 </div>
             </div>
         </section>
 
     </div>
+
+    <!-- 6. TEAM SECTION (May background color) -->
+    <section class="au-team-bg">
+        <div class="au-container">
+            <div class="au-section-title">
+                <span class="au-line"></span>
+                <h2>Our Team</h2>
+                <span class="au-line"></span>
+            </div>
+            <p style="text-align: center; color: #526581; margin-bottom: 40px; font-size: 15px;">A dedicated group behind this project.</p>
+
+            <!-- TEAM LEADER -->
+            <div class="au-leader-card">
+                <div class="au-leader-header">
+                    <i data-lucide="crown"></i> TEAM LEADER
+                </div>
+                <div class="au-leader-body">
+                    <div class="au-leader-photo">
+                        <div class="au-leader-stripes"></div>
+                        <img src="/assets/images/team/Simblantee.png" alt="James Simblante">
+                    </div>
+                    <div class="au-leader-info">
+                        <h3>James Simblante</h3>
+                        <span class="au-badge">BSIT II-1 E</span>
+                        
+                        <div class="au-leader-contribs">
+                            <h4>Contributions:</h4>
+                            <ul>
+                                <li>Designed and implemented the new About Us page design.</li>
+                                <li>Implemented JavaScript functionality across all pages.</li>
+                                <li>Designed and implemented all modals.</li>
+                                <li>Developed and integrated Leaflet map functionality.</li>
+                                <li>Implemented Vanilla JavaScript features.</li>
+                                <li>Created and handled JSON data.</li>
+                                <li>Implemented the responsive web design to ensure the website is user-friendly across all devices.</li>                                
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 UI DESIGNERS -->
+            <div class="au-members-grid">
+                <!-- MEMBER 1 -->
+                <div class="au-member-card">
+                    <div class="au-member-header"><i data-lucide="pencil"></i> UI DESIGNER</div>
+                    <div class="au-member-photo">
+                        <img src="/assets/images/team/Mondejar.png" alt="Mondejar">
+                    </div>
+                    <div class="au-member-name">
+                        <h3>Mondejar</h3>
+                        <p>BSIT II-1 E</p>
+                    </div>
+                    <div class="au-member-footer">
+                        <h4>Assigned Pages:</h4>
+                        <p>Heeader & Foooter, Homepage, About Us, Contact Us</p>
+                    </div>
+                </div>
+
+                <!-- MEMBER 2 -->
+                <div class="au-member-card">
+                    <div class="au-member-header"><i data-lucide="pencil"></i> UI DESIGNER</div>
+                    <div class="au-member-photo">
+                        <img src="/assets/images/team/Tuplano.png" alt="Tuplano">
+                    </div>
+                    <div class="au-member-name">
+                        <h3>Tuplano</h3>
+                        <p>BSIT II-1 E</p>
+                    </div>
+                    <div class="au-member-footer">
+                        <h4>Assigned Pages:</h4>
+                        <p>Donation Center, Donation Needs</p>
+                    </div>
+                </div>
+
+                <!-- MEMBER 3 -->
+                <div class="au-member-card">
+                    <div class="au-member-header"><i data-lucide="pencil"></i> UI DESIGNER</div>
+                    <div class="au-member-photo">
+                        <img src="/assets/images/team/Simugan.png" alt="Simugan">
+                    </div>
+                    <div class="au-member-name">
+                        <h3>Simugan</h3>
+                        <p>BSIT II-1 E</p>
+                    </div>
+                    <div class="au-member-footer">
+                        <h4>Assigned Pages:</h4>
+                        <p>Interactive Donation Map</p>
+                    </div>
+                </div>
+
+                <!-- MEMBER 4 -->
+                <div class="au-member-card">
+                    <div class="au-member-header"><i data-lucide="pencil"></i> UI DESIGNER</div>
+                    <div class="au-member-photo">
+                        <img src="/assets/images/team/Pardilo.png" alt="Pardillo">
+                    </div>
+                    <div class="au-member-name">
+                        <h3>Pardillo</h3>
+                        <p>BSIT II-1 E</p>
+                    </div>
+                    <div class="au-member-footer">
+                        <h4>Assigned Pages:</h4>
+                        <p>Donation Guidelines, Donate Page</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
 </main>
 
-<!-- FOOTER -->
+<!-- FOOTER (PRESERVED) -->
 <footer>
     <div class="container">
-
         <div class="foot-grid">
-
             <div>
                 <div class="logo">
                     <img src="../assets/images/logo.jpg" alt="DSWD Logo" class="logo-mark">
@@ -110,7 +784,6 @@
                 </div>
                 <p>Department of Social Welfare and Development</p>
             </div>
-
             <div>
                 <h4>Quick Links</h4>
                 <ul>
@@ -120,7 +793,6 @@
                     <li><a href="donation-needs.html">Donation Needs</a></li>
                 </ul>
             </div>
-
             <div>
                 <h4>Contact Us</h4>
                 <ul>
@@ -129,22 +801,16 @@
                     <li style="display:flex; align-items:center; gap:8px;"><i data-lucide="map-pin" style="width:16px;height:16px;"></i> IBP Road, Constitution Hills, Quezon City</li>
                 </ul>
             </div>
-
             <div>
                 <h4>Follow Us</h4>
                 <div class="socials">
-                    <a href="#" aria-label="Facebook" aria-disabled="true">f</a>
-                    <a href="#" aria-label="YouTube" aria-disabled="true">▶</a>
-                    <a href="#" aria-label="X" aria-disabled="true">X</a>
+            <a href="https://web.facebook.com/dswdserves/?_rdc=1&_rdr#" aria-label="Facebook" aria-disabled="true">f</a>
+                    <a href="https://www.youtube.com/@dswdserves" aria-label="YouTube" aria-disabled="true">▶</a>
+                    <a href="https://x.com/dswdserves" aria-label="X" aria-disabled="true">X</a>        
                 </div>
             </div>
-
         </div>
-
-        <p class="copyright">
-            &copy; UNIT V | DSWD DONATION DRIVE.
-        </p>
-
+        <p class="copyright">&copy; UNIT V | DSWD DONATION DRIVE.</p>
     </div>
 </footer>
 
